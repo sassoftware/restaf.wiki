@@ -54,7 +54,7 @@ The parameters are:
 The results based on the value of type are:
 <ul>
 <li> ods - This will return a string that has the ODS output. This html can be passed to some component for display </li>
-<li> log - This will return all the log for this particular job. The content is an array of objects that follows the media type for <a href="http://swagger.na.sas.com/apis/compute/v3/apidoc.html#model:logLine" rel="noopener noreferrer" target="_blank">log lines.</a> </li>
+<li> log - This will return all the log for this particular job. The content is an array of objects that follows the media type for <a href="https://developer.sas.com/apis/rest/Compute/#tocSlogline" rel="noopener noreferrer" target="_blank">log lines.</a> </li>
 <li> listing - This will return all the listings for this particular job. This has the same format as the log </li>
 
 <li> tables - This returns an array with the names of the tables returned by the job. Use this name to retrieve the actual records using the restaflib.computeFetchData method described below </li>
@@ -82,7 +82,7 @@ The result from the computeFetchData has the following schema
 <pre>
 {
   rows: An array of data rows - and each data row is an array of values for that row,
-  columns: The standard<a href="http://swagger.na.sas.com/apis/compute/v3/apidoc.html#model:column" rel="noopener noreferrer" target="_blank"> schema for the columns</a>
+  columns: The standard<a href="https://developer.sas.com/apis/rest/Compute/#tocScolumn" rel="noopener noreferrer" target="_blank"> schema for the columns</a>
  scrollOptions: An array of strings with possible values for the next scroll. These usually are one or more of the following values: first, next, prev, last. Use this to move through the data set.
 } 
 </pre>
