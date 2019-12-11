@@ -54,8 +54,8 @@ The parameters are:
 The results based on the value of type are:
 <ul>
 <li> ods - This will return a string that has the ODS output. This html can be passed to some component for display </li>
-<li> log - This will return all the log for this particular job. The content is an array of objects that follows the media type for [loglines](https://developer.sas.com/apis/rest/Compute/#tocSlogline)
-
+<li> log - This will return all the log for this particular job. The content is an array of objects that follows the media type for [loglines]<https://developer.sas.com/apis/rest/Compute/#tocSlogline>
+<a href="https://developer.sas.com/apis/rest/Compute/#tocSlogline" rel="noopener noreferrer" target="_blank"> log lines </a>
 <li> listing - This will return all the listings for this particular job. This has the same format as the log </li>
 
 <li> tables - This returns an array with the names of the tables returned by the job. Use this name to retrieve the actual records using the restaflib.computeFetchData method described below </li>
