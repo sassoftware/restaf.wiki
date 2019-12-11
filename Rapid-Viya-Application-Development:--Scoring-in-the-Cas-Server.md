@@ -35,16 +35,16 @@ The payload(see example below) has the following data:
 *   The scenario to be scored
 
     
-    let store = restaf.initStore();                                                        /\* (1)   \*/
+    let store = restaf.initStore();                                                        /* (1)   */
     store.logon(payload)
       .then ( () => example())
       .catch(err) => console.log(e)
 
     async function example() {
     
-        let {session} = await restaflib.casSetup(store);                                    /\* (2) \*/
+        let {session} = await restaflib.casSetup(store);                                    /* (2) */
 
-        let scenario = {                                                                    /\* (3) \*/
+        let scenario = {                                                                    /* (3) */
             modelName: 'Gradient\_Boosting\_7adb0404\_85e3\_474d\_9d03\_1059ef7ae008',
             model    : { caslib: 'public', name: 'testpublish' },
             scenario : {
@@ -52,7 +52,7 @@ The payload(see example below) has the following data:
                 days\_out\_of\_service: 5
             }
         };
-        let r = await restaflib.caslScore(store, session, scenario);                        /\* (4) \*/
+        let r = await restaflib.caslScore(store, session, scenario);                        /* (4) */
 
         console.log(JSON.stringify(r, null,4));
 
@@ -62,16 +62,16 @@ The payload(see example below) has the following data:
 The result is a Javascript object with the data returned from scoring. In the example above the result is:
 
     {
-        "days\_out\_of\_service": 5,
-        "sensor\_ratio": 4.3,
-        "\_Index\_": 1,
-        "EM\_EVENTPROBABILITY": 0.10521221221641,
-        "I\_FAILURE": "           0",
-        "P\_FAILURE0": 0.89478778778358,
-        "P\_FAILURE1": 0.10521221221641,
-        "\_WARN\_": "",
-        "EM\_CLASSIFICATION": "           0",
-        "EM\_PROBABILITY": 0.89478778778358
+        "days_out_of_service": 5,
+        "sensor_ratio": 4.3,
+        "_Index_": 1,
+        "EM_EVENTPROBABILITY": 0.10521221221641,
+        "I_FAILURE": "           0",
+        "P_FAILURE0": 0.89478778778358,
+        "P_FAILURE1": 0.10521221221641,
+        "_WARN_": "",
+        "EM_CLASSIFICATION": "           0",
+        "EM_PROBABILITY": 0.89478778778358
     }
 
 ### Other scoring use cases
