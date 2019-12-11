@@ -5,7 +5,7 @@ This section shows the use of  runCasl method of restalib to run your casl scrip
 Flow
 ----
 
-The flow of a typical program is shown below 
+The flow of a typical program is shown below.
 
   ![caslrun](https://github.com/sassoftware/restaf/blob/gen2/images/caslrun.pdf)
 
