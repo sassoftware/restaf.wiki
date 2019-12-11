@@ -7,7 +7,7 @@ Flow
 
 The flow of a typical program is shown below 
 
-![casl run](https://github.com/sassoftware/restaf/blob/gen2/images/caslrun.pdf)
+![casl scoring flow](https://github.com/sassoftware/restaf/blob/gen2/images/caslrun.png)
 
  A typical program using this functionality is shown below The two key functions are:
 
