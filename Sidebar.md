@@ -1,3 +1,6 @@
 # Table of Contents
 
-* [Documentation on restaf](https://github.com/sassoftware/
+* [Documentation on restaf][maindoc]
+
+
+[maindoc]: https://github.com/sassoftware/wiki/
