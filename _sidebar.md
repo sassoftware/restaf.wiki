@@ -3,7 +3,7 @@
 * [Documentation on restaf][maindoc]
 * Scripting Viya servers
    - [Scripting Cas Server with casl][caslrun]
-   - [Scripting SAS server with compute Service][computeserver]
+   - [Scripting SAS server using compute Service][computeserver]
 * Scoring Examples
    - [Scoring models in MAS][masscore]
    - [Scoring models in CAS][casscore]
