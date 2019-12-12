@@ -7,6 +7,7 @@ Flow
 
 The flow of a typical program is shown below.
 
+![alt text](https://github.com/adam-p/markdown-here/raw/master/src/common/images/icon48.png "Logo Title Text 1")
   ![caslrun](https://github.com/sassoftware/restaf/blob/gen2/images/caslrun.pdf)
 
  A typical program using this functionality is shown below The two key functions are:
