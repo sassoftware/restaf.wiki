@@ -1,6 +1,5 @@
 # Table of Contents
 
-* [Documentation on restaf][maindoc]
 * Scripting Viya servers
    - [Executing a Cas Action][casActionRun]
    - [Scripting Cas Server with casl][caslrun]
@@ -10,7 +9,7 @@
    - [Scoring models in CAS][casscore]
 * Utility
    - [Browsing a cas table][castablebrowser]
-
+* [Documentation on restaf][maindoc]
 
 
 
