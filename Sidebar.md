@@ -18,4 +18,4 @@
 [computeserver]: https://github.com/sassoftware/restaf/wiki/Rapid-Viya-Application-Development:--Compute-Service-made-easy
 [masscore]: https://github.com/sassoftware/restaf/wiki/Rapid-Viya-Application-Development%3A--Scoring-with-MAS/_edit
 [casscore]: https://github.com/sassoftware/restaf/wiki/Rapid-Viya-Application-Development:--Scoring-in-the-Cas-Server
-[castalebrowser]: https://github.com/sassoftware/restaf/wiki/Rapid-Viya-Application-Development:--Browsing-a-Cas-Table
+[castablebrowser]: https://github.com/sassoftware/restaf/wiki/Rapid-Viya-Application-Development:--Browsing-a-Cas-Table
