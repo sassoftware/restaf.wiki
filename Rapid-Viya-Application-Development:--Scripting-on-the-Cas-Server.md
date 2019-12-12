@@ -7,8 +7,7 @@ Flow
 
 The flow of a typical program is shown below.
 
-![alt text](https://github.com/adam-p/markdown-here/raw/master/src/common/images/icon48.png "Logo Title Text 1")
-  ![caslrun](https://github.com/sassoftware/restaf/blob/gen2/images/caslrun.pdf)
+![casl run](https://github.com/sassoftware/restaf/blob/gen2/images/caslrun.png)
 
  A typical program using this functionality is shown below The two key functions are:
 
@@ -56,6 +55,3 @@ async function example() {
  }
 
 ```
-### Finally
-
-As you might have guessed the caslScore method discussed in the previous [blog](http://sww.sas.com/blogs/wp/techoffice/2019/10/21/rapid-viya-application-development-part-i-scoring-in-the-cas-server/) uses caslRun to execute the code on the cas server.
