@@ -5,8 +5,8 @@
    - [Scripting Cas Server with casl][caslrun]
    - [Scripting SAS server using compute Service][computeserver]
 * Scoring Examples
-   - [Scoring models in MAS][masscore]
-   - [Scoring models in CAS][casscore]
+   - [Scoring models deployed to MAS][masscore]
+   - [Scoring models deployed to CAS][casscore]
 * Utility
    - [Browsing a cas table][castablebrowser]
 * [Documentation on restaf][maindoc]
