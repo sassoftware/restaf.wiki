@@ -6,6 +6,8 @@
 
 ---
 
+# Packages 
+
 The core libraries are:
 
 - restaf    - The restaf library - the foundation for the rest of the packages
@@ -17,5 +19,5 @@ Examples of using the core libraries to build applications
 - examples  - Examples showing the use of restaf and restaflib for writing nodejs programs
 - uidemos   - Examples of web apps using restaf, restaflib and uilibrary
 - serverless-score - Scoring using AWS serverless functionality
-- registerclient - create clientid and client secrets for SAS Viya Applications
-- viyacaddy - utility application. Currently supports uploading tables, csv, datastep code, ds2 code and astore to Cas
+- registerclient - Interactive cli to create clientid and client secrets for SAS Viya Applications
+- viyacaddy - Interactiv cli to upload tables, csv, datastep code, ds2 code and astore to Cas
