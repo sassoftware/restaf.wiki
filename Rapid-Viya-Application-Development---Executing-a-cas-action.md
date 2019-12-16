@@ -75,3 +75,8 @@ let JSON\_Parameters = {
   
   ... process results ...
 ```
+
+## Uploading other content
+
+See <https://github.com/sassoftware/restaf/tree/gen2/packages/viyacaddy/src> for information on how to upload datasets, 
+model source code
