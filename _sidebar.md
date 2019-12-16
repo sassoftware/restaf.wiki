@@ -9,6 +9,7 @@
    - [Scoring models deployed to CAS][casscore]
 * Utility
    - [Browsing a cas table][castablebrowser]
+   - [Upload to cas server][uploadtocasserver]
 * [Documentation on restaf][maindoc]
 
 
@@ -20,3 +21,4 @@
 [masscore]: https://github.com/sassoftware/restaf/wiki/Rapid-Viya-Application-Development%3A--Scoring-with-MAS
 [casscore]: https://github.com/sassoftware/restaf/wiki/Rapid-Viya-Application-Development:--Scoring-in-the-Cas-Server
 [castablebrowser]: https://github.com/sassoftware/restaf/wiki/Rapid-Viya-Application-Development:--Browsing-a-Cas-Table
+[uploadtocasserver]: 
