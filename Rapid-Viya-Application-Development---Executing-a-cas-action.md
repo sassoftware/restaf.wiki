@@ -43,6 +43,12 @@ let p = {
         code: "data casuser.score; x1=10;x2=20;x3=30; score1 = x1+x2+x3;run; "
     }
     };
+
+The code to execute this action is:
+
+let result = await restaflib.casActionRun(store, session, p);
+... process results...
+
 ```
 ### Processing results
 
@@ -51,7 +57,7 @@ The result from the action is the json returned by the Cas for any action. The c
 Note on table.upload action
 ---------------------------
 
-This action is a different from the other action in the sense that some of the input information is passed in the headers payload. Below is an example for uploading a cars.csv file to casuser.cars:
+This action is one of actions that requires information to be passed in the header. Below is an example for uploading a cars.csv file to casuser.cars:
 
 ```
 let JSON\_Parameters = {
@@ -78,5 +84,12 @@ let JSON\_Parameters = {
 
 ## Uploading other content
 
-See <https://github.com/sassoftware/restaf/tree/gen2/packages/viyacaddy/src> for information on how to upload datasets, 
-model source code
+See <https://github.com/sassoftware/restaf/tree/gen2/packages/viyacaddy/src> for information on how to upload
+
+- sas7bdat
+- sashdat
+- astore
+- csv
+- ds2 scoring code to a model table
+- datastep scoring  to a model table
+ 
