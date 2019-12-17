@@ -12,7 +12,7 @@
    - [Upload to cas server][uploadtocasserver]
 
 * Special Topics
-
+   - [Configure AWS Viya Quick Start for Serverless functions][configurequickstart]
 
 * [Documentation on restaf][maindoc]
 
