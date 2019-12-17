@@ -10,6 +10,10 @@
 * Utility
    - [Browsing a cas table][castablebrowser]
    - [Upload to cas server][uploadtocasserver]
+
+* Special Topics
+
+
 * [Documentation on restaf][maindoc]
 
 
@@ -22,3 +26,4 @@
 [casscore]: https://github.com/sassoftware/restaf/wiki/Rapid-Viya-Application-Development:--Scoring-in-the-Cas-Server
 [castablebrowser]: https://github.com/sassoftware/restaf/wiki/Rapid-Viya-Application-Development:--Browsing-a-Cas-Table
 [uploadtocasserver]: https://github.com/sassoftware/restaf/wiki/Upload-to-cas-server
+[configurequickstart]: https://github.com/sassoftware/restaf/wiki/Configuring-SAS-Viya-AWS-Quick-Start-for-serverless-functions
