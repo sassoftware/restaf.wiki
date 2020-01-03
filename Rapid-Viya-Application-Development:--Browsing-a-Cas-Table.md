@@ -141,3 +141,24 @@ Please see [here](https://github.com/sassoftware/restaf/blob/gen2/packages/examp
 ### Notes
 
 The casFetchData method uses the caslRun method and casl statements. The casl statements for this method are [here](https://github.com/sassoftware/restaf/blob/gen2/packages/restaflib/src/programs/casFetchData.js)
+
+## Setup
+
+### Web Applications
+
+Include the following two script tags.
+```
+    <script src="https://unpkg.com/@sassoftware/restaf/dist/restaf.min.js"></script>
+
+    <script src="https://unpkg.com/@sassoftware/restaflib/dist/restaflib.min.js"></script>
+```
+
+Two globals restaf and restaflib will be available for use in your script tags.
+
+### Nodejs application
+Install restaf and restaflib using the following command
+
+```
+    npm install @sassoftware/restaf @sassoftware/restaflib
+```
+
