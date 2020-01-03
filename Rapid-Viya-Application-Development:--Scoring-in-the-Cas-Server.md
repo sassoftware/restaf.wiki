@@ -84,24 +84,23 @@ The code is identical to the one show above. The modelName is ignored in these c
 2.  If there are multiple models whose name only vary in case, the first one found will be used
 3.  The casl code used for scoring can be found [here](https://github.com/sassoftware/restaf/blob/gen2/packages/restaflib/src/programs/scoreCasl.js)
 
-### Setup
+## Setup
 
-#### Web application
+### Web Applications
 
 Include the following two script tags.
+```
+    <script src="https://unpkg.com/@sassoftware/restaf/dist/restaf.min.js"></script>
 
-    <script src="https://unpkg.com/restaf@dev/dist/restaf.min.js"></script>
-    <script src="https://unpkg.com/restaflib@dev/dist/restaflib.min.js"></script>
+    <script src="https://unpkg.com/@sassoftware/restaflib/dist/restaflib.min.js"></script>
+```
 
 Two globals restaf and restaflib will be available for use in your script tags.
 
-#### Nodejs application
-
+### Nodejs application
 Install restaf and restaflib using the following command
 
-    npm install restaf@dev restaflib@dev
+```
+    npm install @sassoftware/restaf @sassoftware/restaflib
+```
 
-Import these into your nodejs application.
-
-    let restaf = require('restaf');
-    let restaflib = require('restaflib');
