@@ -93,23 +93,23 @@ See <https://github.com/sassoftware/restaf/tree/gen2/packages/viyacaddy/src> for
 - ds2 scoring code to a model table
 - datastep scoring  to a model table
 
- <h3> Appendix - setting up restaflib </h3>
-<h4> Web application</h4>
+## Setup
+
+### Web Applications
 
 Include the following two script tags.
-<pre>
+```
     <script src="https://unpkg.com/@sassoftware/restaf/dist/restaf.min.js"></script>
 
     <script src="https://unpkg.com/@sassoftware/restaflib/dist/restaflib.min.js"></script>
-</pre>
+```
 
 Two globals restaf and restaflib will be available for use in your script tags.
 
-<h4>Nodejs application</h4>
+### Nodejs application
 Install restaf and restaflib using the following command
 
-<pre>
+```
     npm install @sassoftware/restaf @sassoftware/restaflib
-</pre>
-
+```
 
