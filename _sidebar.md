@@ -28,4 +28,4 @@
 [castablebrowser]: https://github.com/sassoftware/restaf/wiki/Rapid-Viya-Application-Development:--Browsing-a-Cas-Table
 [uploadtocasserver]: https://github.com/sassoftware/restaf/wiki/Upload-to-cas-server
 [configurequickstart]: https://github.com/sassoftware/restaf/wiki/Configuring-SAS-Viya-AWS-Quick-Start-for-serverless-functions
-[registerclients] : ...
+[registerclients] : https://github.com/sassoftware/restaf/wiki/Managing-clientids
