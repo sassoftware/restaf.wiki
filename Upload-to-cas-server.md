@@ -19,9 +19,18 @@ npm install -g @sassoftware/viyacaddy
 
 ## Executing the cli
 
-Issue the following command to start the application
+Issue the following command to start the application.
+
+Create an env file with some name(ex: caddy.env) of the following form:
 
 ```
+AUTHFLOW=password
+CLIENTID= < your password flow clientid >
+CLIENTSECRET=< your client secret >
+VIYA_SERVER=< your viya server >
+
+```
+set RESTAFENV=caddy.env
 npx @sassoftware/viyacaddy
 ```
 
@@ -48,3 +57,8 @@ upload --file sales.sashdat --output public.sales
 ## Batch mode
 The cmds are read from a cmdfile and executed in parallel. The cmd file is a text file with one command per line.
 For an example see [this](https://github.com/sassoftware/restaf/blob/gen2/packages/viyacaddy/cmdList.txt)
+
+To execute in batch mode issue the following command
+
+```
+npx @sassoftware/viyacaddy --file your-cmd-file
