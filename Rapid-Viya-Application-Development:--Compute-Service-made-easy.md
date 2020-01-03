@@ -165,8 +165,8 @@ on restaf.
 
 Include the following two script tags.
 <pre>
-    &ltscript src="https://unpkg.com/restaf@dev/dist/restaf.min.js"&gt&lt/script&gt
-    &ltscript src="https://unpkg.com/restaflib@dev/dist/restaflib.min.js"&gt&lt/script&gt
+    &ltscript src="https://unpkg.com/@sassoftware/restaf/dist/restaf.min.js"&gt&lt/script&gt
+    &ltscript src="https://unpkg.com/@sassoftware/restaflib/dist/restaflib.min.js"&gt&lt/script&gt
 </pre>
 
 Two globals restaf and restaflib will be available for use in your script tags.
@@ -175,6 +175,6 @@ Two globals restaf and restaflib will be available for use in your script tags.
 Install restaf and restaflib using the following command
 
 <pre>
-    npm install restaf@dev restaflib@dev
+    npm install @sassoftware/restaf @sassoftware/restaflib
 </pre>
 
