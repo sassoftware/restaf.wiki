@@ -10,6 +10,7 @@
 * Utility
    - [Browsing a cas table][castablebrowser]
    - [Upload to cas server][uploadtocasserver]
+   - [Create clientids][registerclients]
 
 * Special Topics
    - [Configure AWS Viya Quick Start for Serverless functions][configurequickstart]
@@ -27,3 +28,4 @@
 [castablebrowser]: https://github.com/sassoftware/restaf/wiki/Rapid-Viya-Application-Development:--Browsing-a-Cas-Table
 [uploadtocasserver]: https://github.com/sassoftware/restaf/wiki/Upload-to-cas-server
 [configurequickstart]: https://github.com/sassoftware/restaf/wiki/Configuring-SAS-Viya-AWS-Quick-Start-for-serverless-functions
+[registerclients] : ...
