@@ -24,3 +24,27 @@ Issue the following command to start the application
 ```
 npx @sassoftware/viyacaddy
 ```
+
+## Currently supported commands
+
+- help <cmd>  == display help on the console
+- logon == user will be promoted for userid and password and authenticated with the server
+- upload --file input-file --output output-file  == the input file is uploaded to cas with the specified output name. The form of the output table depends on the type of file being uploaded.
+
+
+Examples
+
+```script
+
+upload --file mymodel.sas --output public.mymodel
+upload --file cooldata.sas7bdat --output public.cooldata
+upload --file cars.csv --output casuser.cars1
+upload --file irismodel.astore --output models.irismodel
+upload --file irismode.ds2 --output public.irismodel
+upload --file sales.sashdat --output public.sales
+
+```
+
+## Batch mode
+The cmds are read from a cmdfile and executed in parallel. The cmd file is a text file with one command per line.
+For an example see [this](https://github.com/sassoftware/restaf/blob/gen2/packages/viyacaddy/cmdList.txt)
