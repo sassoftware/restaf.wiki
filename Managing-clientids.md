@@ -49,6 +49,27 @@ npx @sassoftware/registerclient
 ```
 
 This will put you into an interactive session where you can issue commands. Use the exit command to end the session.
+Enter the following command:
+
+```
+logon
+```
+
+You will be prompted for your userid and password.
+Once you are logged on you can issue the commands discussed below.
+
+## List of commands
+
+- logon - logon on to Viya server
+- list \<all\> - list current clientid. Use all option to include system clientids
+- delete clientid - delete the specified clientid( always returns 404 but work - no idea why)
+- add clienid \< options \> - add a new clientid
+
+### Options for the add command
+
+- -t  == grant type ==  typically one of these: password | implicit | authorization_code)
+- -s  == secret whatever you want(valid for password and authorization_code)
+- -r  == redirect_uri == valid for implicit and authorization_code(if multiple redirects seperate them by comma(,))
 
 ---
 
@@ -73,7 +94,7 @@ Run the following command
 
 ```script
 
-registerapp --file yourcmdfile
+npx @sassoftware/registerclient --file yourcmdfile
 
 ```
 
@@ -85,24 +106,6 @@ add app1 -t implicit -r http://localhost:5000/app1
 add app2 -t authorization_code -s mysecret -r http://localhost:5000/callback
 list
 ```
-
-## List of commands
-
-- logon - logon on to Viya server
-- list \<all\> - list current clientid. Use all option to include system clientids
-- delete clientid - delete the specified clientid( always returns 404 but work - no idea why)
-- add clienid \< options \> - add a new clientid
-
-### Options for the add command
-
-- -t  == grant type ==  typically one of these: password | implicit | authorization_code)
-- -s  == secret whatever you want(valid for password and authorization_code)
-- -r  == redirect_uri == valid for implicit and authorization_code(if multiple redirects seperate them by comma(,))
-
-## Coming soon
-
-- support for https
-- custom specificiation for the clientid's(see current default below)
 
 ## Notes
 
@@ -116,3 +119,7 @@ access_token_validity: 86400,
 'use-session': true
 
 ```
+This can be changed with the config command
+
+```
+config <name of your config file>
