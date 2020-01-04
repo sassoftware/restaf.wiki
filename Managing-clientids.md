@@ -1,6 +1,6 @@
-# registerapp
+# registerclient
 
-Application to manange clientids. The application runs as a cli.
+Application to manage clientids. The application runs as a cli.
 It can be run in interactive mode or in batch mode.
 The user of this app must have admin rights.
 
