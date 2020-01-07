@@ -1,6 +1,6 @@
 # Table of Contents
 
-* [Documentation on restaf][maindoc]
+* [restaf][maindoc]
 
 * Scripting Viya servers
    - [Executing a Cas Action][casActionRun]
