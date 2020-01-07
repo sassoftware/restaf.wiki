@@ -1,7 +1,7 @@
 # Table of Contents
 
 * [restaf][maindoc]
-   - [Introduction] [restafIntroduction]
+   - [Introduction][restafIntroduction]
 
 * Scripting Viya servers
    - [Executing a Cas Action][casActionRun]
