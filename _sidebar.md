@@ -3,7 +3,8 @@
 * [restaf][maindoc]
    - [Introduction][restafIntroduction]
    - [Background][restafBackground]
-
+* [restaflib]
+   - [casFetchData][casFetchData]
 * Scripting Viya servers
    - [Executing a Cas Action][casActionRun]
    - [Scripting Cas Server with casl][caslrun]
