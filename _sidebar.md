@@ -1,5 +1,7 @@
 # Table of Contents
 
+* [Documentation on restaf][maindoc]
+
 * Scripting Viya servers
    - [Executing a Cas Action][casActionRun]
    - [Scripting Cas Server with casl][caslrun]
@@ -15,7 +17,7 @@
 * Special Topics
    - [Configure AWS Viya Quick Start for Serverless functions][configurequickstart]
 
-* [Documentation on restaf][maindoc]
+
 
 
 
