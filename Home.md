@@ -6,6 +6,9 @@ Last updated: Jan 2, 2020
 > A Note To Current Users of restaf:
 > As time permits recommend you switch to this scoped version. New features will be added to the scoped versions described here. However we will continue to fix any issues that arise in the current non-scoped version of restaf.
 
+
+> The code is the gen2 branch. Currently leaving the master branch untouched until I am sure there are no breaking changes in this branch.
+
 ## Documentation
 
 Please see <https://github.com/sassoftware/restaf/wiki> for more detailed documentation and notes.
@@ -44,7 +47,9 @@ let restaflib = require('@sasoftware/restaflib');
 
 2: _browser_
 
-- restaflib   - A library of convenience functions to address common use cases
+```html
+ <script src="https://unpkg.com/@sassoftware/restaf/dist/restaf.min.js"></script>
+ ```
 
 ## Examples using restaf and restaflib
 
