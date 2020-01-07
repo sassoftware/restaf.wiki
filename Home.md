@@ -11,7 +11,7 @@ Last updated: Jan 2, 2020
 
 ## Documentation
 
-Please see <https://github.com/sassoftware/restaf/wiki> for more detailed documentation and notes.
+Please see the table of contents.
 
 ## Libraries
 
