@@ -31,9 +31,6 @@ CLIENTID=sas.ec or a valid clientid( appears that sas.ec is shipped as a default
 CLIENTSECRET=
 ```
 
-Now add this enviroment variable
-
-SET RESTAFENV=register.env
 
 ---
 
@@ -44,11 +41,11 @@ Start the interactive session with this command:
 
 ```script
 
-npx @sassoftware/registerclient
+npx @sassoftware/registerclient --env <your-env-file>
 
 ```
 
-This will put you into an interactive session where you can issue commands. Use the exit command to end the session.
+This will start an interactive session where you can issue commands. Use the exit command to end the session.
 Enter the following command:
 
 ```
@@ -69,7 +66,7 @@ Once you are logged on you can issue the commands discussed below.
 
 - -t  == grant type ==  typically one of these: password | implicit | authorization_code)
 - -s  == secret whatever you want(valid for password and authorization_code)
-- -r  == redirect_uri == valid for implicit and authorization_code(if multiple redirects seperate them by comma(,))
+- -r  == redirect_uri == valid for implicit and authorization_code(if multiple redirects separate them by comma(,))
 
 ---
 
@@ -94,7 +91,7 @@ Run the following command
 
 ```script
 
-npx @sassoftware/registerclient --file yourcmdfile
+npx @sassoftware/registerclient --file yourcmdfile --env <your-env-file>
 
 ```
 
@@ -122,4 +119,5 @@ access_token_validity: 86400,
 This can be changed with the config command
 
 ```
-config <name of your config file>
+config <name of your config file> 
+```
