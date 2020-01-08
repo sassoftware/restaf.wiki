@@ -15,10 +15,10 @@
       - [Scoring models deployed to MAS][masscore]
       - [Scoring models deployed to CAS][casscore]
   - Utility
-   - [Browsing a cas table][castablebrowser]
+     - [Browsing a cas table][castablebrowser]
 
 * Interactive CLI
-   - [Upload to cas server][uploadtocasserver]
+   - [Upload content to cas server][uploadtocasserver]
    - [Managing clientids][registerclients]
 
 * Special Topics
@@ -41,4 +41,4 @@
 [restafIntroduction]: https://github.com/sassoftware/restaf/wiki/restaf-introduction
 [restafBackground]: https://github.com/sassoftware/restaf/wiki/restaf-background
 
-[restalibIntroduction]: https://github.com/sassoftware/restaf/wiki/restaflib-introduction
+[restaflibIntroduction]: https://github.com/sassoftware/restaf/wiki/restaflib-introduction
