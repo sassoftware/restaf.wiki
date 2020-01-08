@@ -1,9 +1,12 @@
 # Table of Contents
 
-* [restaf][maindoc]
+* restaf
    - [Introduction][restafIntroduction]
    - [Background][restafBackground]
-* [restaflib]
+   - [Current document][maindoc]
+* restaflib
+
+   - [Introduction][restaflibIntroduction]
    - Scripting Viya servers
       - [Executing a Cas Action][casActionRun]
       - [Scripting Cas Server with casl][caslrun]
@@ -36,4 +39,6 @@
 [configurequickstart]: https://github.com/sassoftware/restaf/wiki/Configuring-SAS-Viya-AWS-Quick-Start-for-serverless-functions
 [registerclients]: https://github.com/sassoftware/restaf/wiki/Managing-clientids
 [restafIntroduction]: https://github.com/sassoftware/restaf/wiki/restaf-introduction
-[restafBackground]: https://github.com/sassoftwar/restaf/wiki/restaf-background
+[restafBackground]: https://github.com/sassoftware/restaf/wiki/restaf-background
+
+[restalibIntroduction]: https://github.com/sassoftware/restaf/wiki/restaflib-introduction
