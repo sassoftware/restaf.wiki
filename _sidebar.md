@@ -4,16 +4,17 @@
    - [Introduction][restafIntroduction]
    - [Background][restafBackground]
 * [restaflib]
-   - [casFetchData][casFetchData]
-* Scripting Viya servers
-   - [Executing a Cas Action][casActionRun]
-   - [Scripting Cas Server with casl][caslrun]
-   - [Scripting SAS server using compute Service][computeserver]
-* Scoring Examples
-   - [Scoring models deployed to MAS][masscore]
-   - [Scoring models deployed to CAS][casscore]
-* Utility
+   - Scripting Viya servers
+      - [Executing a Cas Action][casActionRun]
+      - [Scripting Cas Server with casl][caslrun]
+      - [Scripting SAS server using compute Service][computeserver]
+   - Scoring Examples
+      - [Scoring models deployed to MAS][masscore]
+      - [Scoring models deployed to CAS][casscore]
+  - Utility
    - [Browsing a cas table][castablebrowser]
+
+* Interactive CLI
    - [Upload to cas server][uploadtocasserver]
    - [Managing clientids][registerclients]
 
