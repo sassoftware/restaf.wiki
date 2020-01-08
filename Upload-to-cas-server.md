@@ -9,7 +9,12 @@ One of the common activities is to upload different contents to Viya Server. The
 - datastep code to a model table
 - ds2 code to a model table.
 
-This cli is a good example of using SAS Viya REST API with restaf. It is also useful if you want to prime your new Viya server with data and models.
+This code is a good example of using SAS Viya REST API with restaf.
+
+This cli is useful:
+  1. To prime your new Viya server with data and models.
+  2. To update data as part of some process flow.
+  3. Many users extract the scoring code from their development server and load it into another Viya Server - this use-case was the original motivation for this application. 
 
 ## Install
 
@@ -42,7 +47,11 @@ Issue the following commands to start the application
 set RESTAFENV=caddy.env
 npx @sassoftware/viyacaddy
 ```
+or you can also do the following:
 
+``` 
+npx @sassoftware/viyacaddy --env caddy.env
+```
 This will start an interactive session where you can issue commands. Use the exit command to end the session.
 
 Use the logon command to connect to your Viya Server.
@@ -74,11 +83,17 @@ upload --file sales.sashdat --output public.sales
 
 ```
 
-### Note on file type
 
-- sasb7dat,sashdat,csv -- this will create a sashdat file on the server and save it.
-- astore -- this will create an astore file.
-- sas, ds2 -- will create a "model" table that can be executed with datastep.runCodeTable and ds2.runModel actions.
+### Note on output based on file type
+
+- sasb7dat,sashdat,csv -- sashdat file 
+- astore -- sashdata file (schema: _index_ , _state_)
+- sas, ds2 -- sashdat - "model" table that can be executed with datastep.runCodeTable and ds2.runModel actions.(schema: modelName, dataStepsrc|ds2Src)
+- casl -- Expect support soon
+
+Data points:
+  - All names are lower-cased
+  - The tables are saved and not loaded into memory. This should be done by the application using these tables
 
 ## Batch mode
 
