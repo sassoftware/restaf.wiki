@@ -70,6 +70,18 @@ Once you are logged on you can issue the commands discussed below.
 
 ---
 
+### Examples
+```
+Create a password flow clientid=> add raf -t password -s raf 
+Create an implicit flow clientid=> add appi -t implicit -r http://localhost:8080/callback
+Create a authorization_code flow clientid=> add appc -t authorization_code -s mysecret -r http://localhost:8080/callback
+
+list clientids including all microservices=> list all
+list user clientids=> list
+
+del clientid=> del appc
+
+```
 ## **Batch mode**
 
 ---
