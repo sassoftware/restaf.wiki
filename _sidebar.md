@@ -11,7 +11,7 @@
       - Cas
          - [casSetup - Setup a Cas Session][casSetupDef]
          - [casRunAction - Run a Single Action][casActionRunDef]
-         - [Run a Casl Program on Server][caslRunDef]
+         - [caslRun - Run a Casl Program on Server][caslRunDef]
       
 
    - Scripting Viya servers
