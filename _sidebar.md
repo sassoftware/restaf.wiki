@@ -8,9 +8,11 @@
 
    - [Introduction][restaflibIntroduction]
    - Methods
-      - [Setup Cas Session][casSetup]
-      - [Run a Single Action][casActionRun]
-      - [Run a Casl Program on Server]
+      - Cas
+         - [Setup Cas Session][casSetup]
+         - [Run a Single Action][casActionRunDef]
+         - [Run a Casl Program on Server][caslRunDef]
+      
 
    - Scripting Viya servers
       - [Executing a Cas Action][casActionRun]
