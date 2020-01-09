@@ -9,8 +9,8 @@
    - [Introduction][restaflibIntroduction]
    - Methods
       - Cas
-         - [casSetup - Setup a Cas Session][casSetup]
-         - [Run a Single Action][casActionRunDef]
+         - [casSetup - Setup a Cas Session][casSetupDef]
+         - [casRunAction - Run a Single Action][casActionRunDef]
          - [Run a Casl Program on Server][caslRunDef]
       
 
@@ -49,6 +49,6 @@
 [restafBackground]: https://github.com/sassoftware/restaf/wiki/restaf-background
 
 [restaflibIntroduction]: https://github.com/sassoftware/restaf/wiki/restaflib-introduction
-[casSetup]: https://github.com/sassoftware/restaf/wiki/casSetup
-[casActionRun]: https://github.com/sassoftware/restaf/wiki/casSetup
+[casSetupDef]: https://github.com/sassoftware/restaf/wiki/casSetupDef
+[casActionRunDef]: https://github.com/sassoftware/restaf/wiki/casSetupDef
 
