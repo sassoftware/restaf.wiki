@@ -275,4 +275,4 @@ setup access to MAS
 | --- | --- | --- |
 | store | <code>object</code> | restaf store |
 | models | <code>object</code> | an array of model names |
-| logonPayload | <code>object</code> | null|restaf logon payload |
+| logonPayload | <code>object</code> | restaf logon payload(set to null if already authenticated) |
