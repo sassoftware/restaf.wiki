@@ -7,17 +7,22 @@
 * restaflib
 
    - [Introduction][restaflibIntroduction]
-   - Methods
-      - Cas
-         - [casSetup - Setup a Cas Session][casSetupDef]
-         - [casRunAction - Run a Single Action][casActionRunDef]
-         - [caslRun - Run a Casl Program on Server][caslRunDef]
-      
 
-   - Scripting Viya servers
-      - [Executing a Cas Action][casActionRun]
-      - [Scripting Cas Server with casl][caslrun]
-      - [Scripting SAS server using compute Service][computeserver]
+   - Accessing Cas Server
+       - [casSetup - Setup a Cas Session][casSetupDef]
+       - [casRunAction - Run a Single Action][casActionRunDef]
+       - [caslRun - Run a Casl Program on Server][caslRunDef]
+       - Examples
+           - [Executing a Cas Action][casActionRun]
+           - [Scripting Cas Server with casl][caslrun]
+   - Accessing Compute Server
+       - [computeSetup - setup a compute service setup][computeSetup]
+       - [computeRun - run a SAS program on a compute server][computeRun]
+       - [computeSummary - prepare a summary of the run][computeSummary]
+       - [computeResults - return log, ods or list of tables][computeResults]
+       - [computeFetchData- fetch data from a SAS table][computeFetcData]
+       - Examples
+           - [Scripting SAS server using compute Service][computeserver]
    - Scoring Examples
       - [Scoring models deployed to MAS][masscore]
       - [Scoring models deployed to CAS][casscore]
@@ -52,4 +57,5 @@
 [casSetupDef]: https://github.com/sassoftware/restaf/wiki/casSetupDef
 [casActionRunDef]: https://github.com/sassoftware/restaf/wiki/casActionRunDef
 [caslRunDef]: https://github.com/sassoftware/restaf/wiki/caslRunDef
+[computeFetchData]: https://github.com/sassoftware/restaf/wiki/caomputeFetchData
 
