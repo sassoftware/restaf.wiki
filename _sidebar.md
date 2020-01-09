@@ -7,6 +7,11 @@
 * restaflib
 
    - [Introduction][restaflibIntroduction]
+   - Methods
+      - [Setup Cas Session][casSetup]
+      - [Run a Single Action][casActionRun]
+      - [Run a Casl Program on Server]
+
    - Scripting Viya servers
       - [Executing a Cas Action][casActionRun]
       - [Scripting Cas Server with casl][caslrun]
@@ -42,3 +47,6 @@
 [restafBackground]: https://github.com/sassoftware/restaf/wiki/restaf-background
 
 [restaflibIntroduction]: https://github.com/sassoftware/restaf/wiki/restaflib-introduction
+[casSetup]: https://github.com/sassoftware/restaf/wiki/casSetup
+[casActionRun]: https://github.com/sassoftware/restaf/wiki/casSetup
+
