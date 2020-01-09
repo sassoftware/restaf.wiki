@@ -8,29 +8,15 @@
 
    - [Introduction][restaflibIntroduction]
 
-   - Accessing Cas Server
-       - [casSetup - Setup a Cas Session][casSetupDef]
-       - [casRunAction - Run a Single Action][casActionRunDef]
-       - [caslRun - Run a Casl Program on Server][caslRunDef]
-       - Examples
+   - Examples:
+       - Cas Server
            - [Executing a Cas Action][casActionRun]
            - [Scripting Cas Server with casl][caslrun]
-   - Accessing Compute Server
-       - [computeSetup - setup a compute service setup][computeSetup]
-       - [computeRun - run a SAS program on a compute server][computeRun]
-       - [computeSummary - prepare a summary of the run][computeSummary]
-       - [computeResults - return log, ods or list of tables][computeResults]
-       - [computeFetchData- fetch data from a SAS table][computeFetcData]
-       - Examples
+       - Compute Server
            - [Scripting SAS server using compute Service][computeserver]
-   - Scoring with MAS
-       - [masSetup - setup connection to MAS][masSetup]
-       - [masRun - score with MAS][masRun]
-       - Examples
+       - Scoring with MAS
           - [Scoring models deployed to MAS][masscore]
-   - Scoring with CAS
-      - [caslScore - score models stored in a CAS server][caslScore]
-      - Examples
+      - Scoring with CAS
           - [Scoring models deployed to CAS][casscore]
 * Utility
     - [Browsing a cas table][castablebrowser]
