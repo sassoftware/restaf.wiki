@@ -1,5 +1,5 @@
 # Table of Contents
-
+   ....  Under construction...
 * restaf
    - [Introduction][restafIntroduction]
    - [Background][restafBackground]
@@ -23,11 +23,17 @@
        - [computeFetchData- fetch data from a SAS table][computeFetcData]
        - Examples
            - [Scripting SAS server using compute Service][computeserver]
-   - Scoring Examples
-      - [Scoring models deployed to MAS][masscore]
-      - [Scoring models deployed to CAS][casscore]
-  - Utility
-     - [Browsing a cas table][castablebrowser]
+   - Scoring with MAS
+       - [masSetup - setup connection to MAS][masSetup]
+       - [masRun - score with MAS][masRun]
+       - Examples
+          - [Scoring models deployed to MAS][masscore]
+   - Scoring with CAS
+      - [caslScore - score models stored in a CAS server][caslScore]
+      - Examples
+          - [Scoring models deployed to CAS][casscore]
+* Utility
+    - [Browsing a cas table][castablebrowser]
 
 * Interactive CLI
    - [Upload content to cas server][uploadtocasserver]
