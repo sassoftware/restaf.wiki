@@ -9,7 +9,7 @@
    - [Introduction][restaflibIntroduction]
    - Methods
       - Cas
-         - [Setup Cas Session][casSetup]
+         - [casSetup - Setup a Cas Session][casSetup]
          - [Run a Single Action][casActionRunDef]
          - [Run a Casl Program on Server][caslRunDef]
       
