@@ -51,4 +51,5 @@
 [restaflibIntroduction]: https://github.com/sassoftware/restaf/wiki/restaflib-introduction
 [casSetupDef]: https://github.com/sassoftware/restaf/wiki/casSetupDef
 [casActionRunDef]: https://github.com/sassoftware/restaf/wiki/casActionRunDef
+[caslRunDef]: https://github.com/sassoftware/restaf/wiki/caslRunDef
 
