@@ -1,0 +1,155 @@
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+
+</head>
+
+<body>
+
+<div id="main">
+
+    <h1 class="page-title">casActionRun</h1>
+<section>
+
+<header>
+</header>
+
+<article>
+    <div class="container-overview">
+    
+        
+            <div class="description"><p>Execute a single Cas Action</p></div>
+       
+    <h5>Parameters:</h5>
+    
+
+<table class="params">
+    <thead>
+    <tr>
+        
+        <th>Name</th>
+        
+
+        <th>Type</th>
+
+        
+
+        
+
+        <th class="last">Description</th>
+    </tr>
+    </thead>
+
+    <tbody>
+    
+
+        <tr>
+            
+                <td class="name"><code>store</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">object</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last"><p>restaf store</p></td>
+        </tr>
+
+    
+
+        <tr>
+            
+                <td class="name"><code>session</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">object</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last"><p>Cas session</p></td>
+        </tr>
+<tr>
+            
+                <td class="name"><code>parameters</code></td>
+            
+
+            <td class="type">
+            
+                
+<span class="param-type">object</span>
+
+
+            
+            </td>
+
+            
+
+            
+
+            <td class="description last"><p>parameters for the selected action</p></td>
+        </tr>
+
+
+    
+    </tbody>
+</table>
+
+
+
+
+
+
+
+<h5>Returns:</h5>
+
+        
+<div class="param-desc">
+    <p>returns the results as an object</p>
+</div>
+
+
+
+
+
+
+
+        
+    
+    </div>
+
+    
+
+    
+
+    
+
+    
+
+  
+    
+</article>
+
+</section>
+
+</div>
+<script> prettyPrint(); </script>
+</body>
+</html>
