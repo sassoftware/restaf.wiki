@@ -95,7 +95,7 @@
 
             
 
-            <td class="description last"><p>if not null, then use this logon to Viya</p></td>
+            <td class="description last"><p>if not null, then use this to logon to Viya</p></td>
         </tr>
 
     
