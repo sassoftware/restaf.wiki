@@ -259,7 +259,7 @@ Score using MAS
 
 | Param | Type | Description |
 | --- | --- | --- |
-| restaf | <code>store</code> | store |
+| store | <code>object</code> | store |
 | masControl | <code>object</code> | object from masSetup |
 | modelName | <code>string</code> | name of model to be executed |
 | stepName | <code>string</code> | if not specified it will default to the first step |
