@@ -6,4 +6,4 @@
 | Param | Type | Description |
 | --- | --- | --- |
 | store | <code>object</code> | <p>restaf store</p> |
-| logonPayload | <code>object</code> | <p>if not null, then use this logon to Viya</p> |
+| logonPayload | <code>object</code> | <p>if not null function logs on to Viya with this payload</p> |

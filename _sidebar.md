@@ -10,8 +10,8 @@
 
    - Examples:
        - Cas Server
-           - [Executing a Cas Action][casActionRun]
-           - [Scripting Cas Server with casl][caslrun]
+           - [Executing a Cas Action][casActionRune]
+           - [Scripting Cas Server with casl][caslrune]
        - Compute Server
            - [Scripting SAS server using compute Service][computeserver]
        - Scoring with MAS
@@ -54,8 +54,8 @@
 
 
 [maindoc]: https://github.com/sassoftware/restaf/wiki/restaf---Building-Applications-with-SAS-REST-API-made-simple
-[casActionRun]: https://github.com/sassoftware/restaf/wiki/Rapid-Viya-Application-Development---Executing-a-cas-action
-[caslrun]: https://github.com/sassoftware/restaf/wiki/Rapid-Viya-Application-Development:--Scripting-on-the-Cas-Server
+[casActionRune]: https://github.com/sassoftware/restaf/wiki/Rapid-Viya-Application-Development---Executing-a-cas-action
+[caslrune]: https://github.com/sassoftware/restaf/wiki/Rapid-Viya-Application-Development:--Scripting-on-the-Cas-Server
 [computeserver]: https://github.com/sassoftware/restaf/wiki/Rapid-Viya-Application-Development:--Compute-Service-made-easy
 [masscore]: https://github.com/sassoftware/restaf/wiki/Rapid-Viya-Application-Development%3A--Scoring-with-MAS
 [casscore]: https://github.com/sassoftware/restaf/wiki/Rapid-Viya-Application-Development:--Scoring-in-the-Cas-Server
@@ -68,7 +68,7 @@
 
 [restaflibIntroduction]: https://github.com/sassoftware/restaf/wiki/restaflib-introduction
 [casSetup]: https://github.com/sassoftware/restaf/wiki/casSetup
-[casAction]: https://github.com/sassoftware/restaf/wiki/casActionRun
+[casActionRun]: https://github.com/sassoftware/restaf/wiki/casActionRun
 [caslRun]: https://github.com/sassoftware/restaf/wiki/caslRun
 [caslScore]: https://github.com/sassoftware/restaf/wiki/caslScore
 [casFetchData]: https://github.com/sassoftware/restaf/wiki/casFetchData
