@@ -18,8 +18,32 @@
           - [Scoring models deployed to MAS][masscore]
       - Scoring with CAS
           - [Scoring models deployed to CAS][casscore]
-* Utility
-    - [Browsing a cas table][castablebrowser]
+      - Utility
+          - [Browsing a cas table][castablebrowser]
+
+   - CAS Related Functions
+       - [casSetup: Create a CAS session][casSetup]
+       - [CasActionRun: Run a single CAS action][casActionRun]
+       - [CaslRun: Execute casl on CAS server][caslRun]
+       - [caslScore: Score a model in CAS server][caslScore]
+       - [casFetchData: Browse CAS Tables][casFetchData]
+   
+   - MAS Related Functions
+       - [masSetup: Setup for scoring in MAS][masSetup]
+       - [masDescribe: Retrieve input values for a step][masDescribe]
+       - [masRun: Score a model in MAS][masRun]
+
+   - Compute Server Related Functions
+      - [computeSetup: Create a compute server session][computeSetup]
+      - [computRun: Run a compute job][computeRun]
+      - [computeResults: Retrieve log, listing, ods or list of output tables][computeResults]
+      - [computeFetchData: Retrieve data from output tables][computeFetchData]
+
+   - Reports Related Functions
+      - [findReport: Get the uri for a specific report][findReport]
+      - [getReportImage: Get an image of a specific report][getReportImage]
+      - [getReportUri: Get the uri of  specific report][getReportUri]
+
 
 * Interactive CLI
    - [Upload content to cas server][uploadtocasserver]
@@ -27,9 +51,6 @@
 
 * Special Topics
    - [Configure AWS Viya Quick Start for Serverless functions][configurequickstart]
-
-
-
 
 
 [maindoc]: https://github.com/sassoftware/restaf/wiki/restaf---Building-Applications-with-SAS-REST-API-made-simple
@@ -46,8 +67,22 @@
 [restafBackground]: https://github.com/sassoftware/restaf/wiki/restaf-background
 
 [restaflibIntroduction]: https://github.com/sassoftware/restaf/wiki/restaflib-introduction
-[casSetupDef]: https://github.com/sassoftware/restaf/wiki/casSetupDef
-[casActionRunDef]: https://github.com/sassoftware/restaf/wiki/casActionRunDef
-[caslRunDef]: https://github.com/sassoftware/restaf/wiki/caslRunDef
-[computeFetchData]: https://github.com/sassoftware/restaf/wiki/caomputeFetchData
+[casSetup]: https://github.com/sassoftware/restaf/wiki/casSetup
+[casAction]: https://github.com/sassoftware/restaf/wiki/casActionRun
+[caslRun]: https://github.com/sassoftware/restaf/wiki/caslRun
+[caslScore]: https://github.com/sassoftware/restaf/wiki/caslScore
+[casFetchData]: https://github.com/sassoftware/restaf/wiki/casFetchData
+
+[masSetup]: https://github.com/sassoftware/restaf/wiki/masSetup
+[masDescribe]: https://github.com/sassoftware/restaf/wiki/masDescribe
+[masRun]: https://github.com/sassoftware/restaf/wiki/masRun
+
+[computeSetup]: https://github.com/sassoftware/restaf/wiki/computeSetup
+[computeRun]: https://github.com/sassoftware/restaf/wiki/computeSetup
+[computeResults]: https://github.com/sassoftware/restaf/wiki/computeSetup
+[computeFetchData]: https://github.com/sassoftware/restaf/wiki/computeFetchData
+
+[findReport]: https://github.com/sassoftware/restaf/wiki/findReport
+[getReportImage]: https://github.com/sassoftware/restaf/wiki/getReportImage
+[getReportUri]: https://github.com/sassoftware/restaf/wiki/getReportUri
 
