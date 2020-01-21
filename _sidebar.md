@@ -35,7 +35,7 @@
 
    - Compute Server Related Functions
       - [computeSetup: Create a compute server session][computeSetup]
-      - [computRun: Run a compute job][computeRun]
+      - [computeRun: Run a compute job][computeRun]
       - [computeResults: Retrieve log, listing, ods or list of output tables][computeResults]
       - [computeFetchData: Retrieve data from output tables][computeFetchData]
 
@@ -78,7 +78,7 @@
 [masRun]: https://github.com/sassoftware/restaf/wiki/masRun
 
 [computeSetup]: https://github.com/sassoftware/restaf/wiki/computeSetup
-[computeRun]: https://github.com/sassoftware/restaf/wiki/computeSetup
+[computeRun]: https://github.com/sassoftware/restaf/wiki/computeRun
 [computeResults]: https://github.com/sassoftware/restaf/wiki/computeSetup
 [computeFetchData]: https://github.com/sassoftware/restaf/wiki/computeFetchData
 
