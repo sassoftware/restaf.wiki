@@ -9,9 +9,9 @@
 | --- | --- | --- |
 | store | <code>object</code> | <p>restaf store</p> |
 | models | <code>object</code> | <p>an array of model names</p> |
-| logonPayload | <code>object</code> | <p>null|restaf logon payload</p> |
+| logonPayload | <code>object</code> | <p>null or restaf logon payload</p> |
 
 **Example**
 ```js
-let masControl = await masSetup(store, ['modelA', 'modelB']);
+let masControl = await masSetup(store, ['modelA', 'modelB'], null);
 ```
