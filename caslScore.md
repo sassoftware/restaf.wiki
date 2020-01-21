@@ -15,6 +15,17 @@ The scenario is the same schema as the inputs for scoring.
 ```
 The result has the same form as the outputs for scoring.
 
+### Alternate form
+For convenience the schema can also be a simple object of the form:
+```
+{
+   varname1: value1,
+   varname2: value2
+   ...
+}
+
+The result will also be a simple object 
+
 ## Example
 
 See [this](https://github.com/sassoftware/restaf/blob/gen2/packages/examples/caslScore.js) for a complete example.
