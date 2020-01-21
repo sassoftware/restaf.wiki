@@ -8,10 +8,9 @@
 | Param | Type | Description |
 | --- | --- | --- |
 | store | <code>object</code> | <p>restaf store</p> |
-| computeSummary | <code>object</code> | <p>Summary object created by computeSummary method</p>
-|
+| computeSummary | <code>object</code> | <p>Summary object created by computeSummary method</p>|
 | table | <code>string</code> | <p>name of the table</p> |
-| scroll | <code>string</code> | <p>direction - valid values are next,prev, last, first, null
+| scroll | <code>string</code> | <p>direction - valid values are next,prev, last, first, null</p>|
 
 ## Examples
 
