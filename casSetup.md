@@ -7,3 +7,14 @@
 | --- | --- | --- |
 | store | <code>object</code> | <p>restaf store</p> |
 | logonPayload | <code>object</code> | <p>if not null function logs on to Viya with this payload</p> |
+
+## Notes
+
+The returned object is 
+```
+{
+  session: session object,
+  servers: servers object
+}
+
+These objects are standard raf objects. See restaf documentation for details.
