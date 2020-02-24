@@ -64,7 +64,7 @@
 [configurequickstart]: https://github.com/sassoftware/restaf/wiki/Configuring-SAS-Viya-AWS-Quick-Start-for-serverless-functions
 [registerclients]: https://github.com/sassoftware/restaf/wiki/Managing-clientids
 [restafIntroduction]: https://github.com/sassoftware/restaf/wiki/restaf-Introduction
-[restafBackground]: https://github.com/sassoftware/restaf/wiki/restaf-background
+[restafBackground]: https://github.com/sassoftware/restaf/wiki/restaf-Background
 
 [restaflibIntroduction]: https://github.com/sassoftware/restaf/wiki/restaflib-introduction
 [casSetup]: https://github.com/sassoftware/restaf/wiki/casSetup
