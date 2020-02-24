@@ -59,7 +59,7 @@
 [computeserver]: https://github.com/sassoftware/restaf/wiki/Rapid-Viya-Application-Development:--Compute-Service-made-easy
 [masscore]: https://github.com/sassoftware/restaf/wiki/Rapid-Viya-Application-Development%3A--Scoring-with-MAS
 [casscore]: https://github.com/sassoftware/restaf/wiki/Rapid-Viya-Application-Development:--Scoring-in-the-Cas-Server
-[castablebrowser]: https://github.com/sassoftware/restaf/wiki/Rapid-Viya-Application-Development:--Browsing-a-Cas-Table
+[castablebrowser]: https://github.com/sassoftware/restaf/wiki/Rapid-Viya-Application-Development --Browsing-a-Cas-Table
 [uploadtocasserver]: https://github.com/sassoftware/restaf/wiki/Upload-to-cas-server
 [configurequickstart]: https://github.com/sassoftware/restaf/wiki/Configuring-SAS-Viya-AWS-Quick-Start-for-serverless-functions
 [registerclients]: https://github.com/sassoftware/restaf/wiki/Managing-clientids
