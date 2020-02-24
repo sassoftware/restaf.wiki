@@ -1,8 +1,8 @@
 # Table of Contents
    ....  Under construction...
 * restaf
-   - [Introduction][restafIntroduction]
-   - [Background][restafBackground]
+   - [Introduction][restafintroduction]
+   - [Background][restafbackground]
    - [Current document][maindoc]
 * restaflib
 
@@ -54,6 +54,9 @@
 
 
 [maindoc]: https://github.com/sassoftware/restaf/wiki/restaf---Building-Applications-with-SAS-REST-API-made-simple
+[restafintroduction]: https://github.com/sassoftware/restaf/wiki/restaf-Introduction
+[restafbackground]: https://github.com/sassoftware/restaf/wiki/restaf-Background
+
 [casActionRune]: https://github.com/sassoftware/restaf/wiki/Rapid-Viya-Application-Development---Executing-a-cas-action
 [caslrune]: https://github.com/sassoftware/restaf/wiki/Rapid-Viya-Application-Development:--Scripting-on-the-Cas-Server
 [computeserver]: https://github.com/sassoftware/restaf/wiki/Rapid-Viya-Application-Development:--Compute-Service-made-easy
@@ -63,8 +66,7 @@
 [uploadtocasserver]: https://github.com/sassoftware/restaf/wiki/Upload-to-cas-server
 [configurequickstart]: https://github.com/sassoftware/restaf/wiki/Configuring-SAS-Viya-AWS-Quick-Start-for-serverless-functions
 [registerclients]: https://github.com/sassoftware/restaf/wiki/Managing-clientids
-[restafIntroduction]: https://github.com/sassoftware/restaf/wiki/restaf-Introduction
-[restafBackground]: https://github.com/sassoftware/restaf/wiki/restaf-Background
+
 
 [restaflibIntroduction]: https://github.com/sassoftware/restaf/wiki/restaflib-introduction
 [casSetup]: https://github.com/sassoftware/restaf/wiki/casSetup
