@@ -57,12 +57,12 @@
 [restafintroduction]: https://github.com/sassoftware/restaf/wiki/restaf-Introduction
 [restafbackground]: https://github.com/sassoftware/restaf/wiki/restaf-Background
 
-[casActionRune]: https://github.com/sassoftware/restaf/wiki/Rapid-Viya-Application-Development---Executing-a-cas-action
-[caslrune]: https://github.com/sassoftware/restaf/wiki/Rapid-Viya-Application-Development:--Scripting-on-the-Cas-Server
-[computeserver]: https://github.com/sassoftware/restaf/wiki/Rapid-Viya-Application-Development:--Compute-Service-made-easy
-[masscore]: https://github.com/sassoftware/restaf/wiki/Rapid-Viya-Application-Development%3A--Scoring-with-MAS
-[casscore]: https://github.com/sassoftware/restaf/wiki/Rapid-Viya-Application-Development:--Scoring-in-the-Cas-Server
-[castablebrowser]: https://github.com/sassoftware/restaf/wiki/Rapid-Viya-Application-Development:-Browsing-a-Cas-Table
+[casActionRune]: https://github.com/sassoftware/restaf/wiki/Executing-a-cas-action
+[caslrune]: https://github.com/sassoftware/restaf/wiki/Scripting-on-the-Cas-Server
+[computeserver]: https://github.com/sassoftware/restaf/wiki/Compute-Service-made-easy
+[masscore]: https://github.com/sassoftware/restaf/wiki/Scoring-with-MAS
+[casscore]: https://github.com/sassoftware/restaf/wiki/Scoring-in-the-Cas-Server
+[castablebrowser]: https://github.com/sassoftware/restaf/wiki/Browsing-a-Cas-Table
 [uploadtocasserver]: https://github.com/sassoftware/restaf/wiki/Upload-to-cas-server
 [configurequickstart]: https://github.com/sassoftware/restaf/wiki/Configuring-SAS-Viya-AWS-Quick-Start-for-serverless-functions
 [registerclients]: https://github.com/sassoftware/restaf/wiki/Managing-clientids
