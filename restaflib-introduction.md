@@ -92,6 +92,19 @@ Calls cas server and returns the results(async)
 | store | <code>object</code> | restaf store |
 | logonPayload | <code>object</code> | if not null, then use this logon to Viya |
 
+## casUpload⇒ <code>object</code>
+Calls cas server and returns the results(async)
+
+**Returns**: <code>object</code> - returns an object {session: xxx, servers: yyy}
+
+| Param | Type | Description |
+| --- | --- | --- |
+| store | <code>object</code> | restaf store |
+| session| <code>object</code>| cas session |
+| source | <code>string</code>| path to source data |
+| output | <code>string</code>| caslib.name |
+| sav
+| logonPayload | <code>object</code> | if not null, then use this logon to Viya |
 <a name="module_casTableToJson"></a>
 
 ## casTableToJson ⇒ <code>object</code>

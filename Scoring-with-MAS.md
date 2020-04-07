@@ -17,7 +17,19 @@ The arguments to this method are:
 *   models - An array of model names you want to score with
 
  
-let masControl = await restaflib.masSetup(store, \['sdktgo\_iris'\] );
+let masControl = await restaflib.masSetup(store, ['model1',...] );
+
+
+### masDescribe method
+
+Use this method to get the input variables
+
+*   masControl - the object returned from masSetup
+*   model - name of the model
+*   step - the step you are interested in ( defaults to score)
+
+let input = masDescribe(masControl, 'abc', 'xyz);
+
 
 ### masRun method
 
@@ -33,7 +45,7 @@ The parameters to this method are;
 *   masControl - the object you got back from casSetup
 *   modelName - the name of the model you want to use for scoring. Has to have been specified in the models array to casSetup
 *   scenario - a JS object with the input values(see example below)
-*   step - this is optional. If not specified the first step in the model will be used for scoring.
+*   step - this is optional. If not specified the first 'score' in the model will be used for scoring.
 
 #### Example
 
@@ -62,28 +74,9 @@ A sample result for the model used above is:
   _leaf_id_: 2 }
 
 ```
+
 #### Notes
 
-*   The methods discussed in this blog use the microanalyticScore REST API
+  The methods discussed in this blog use the microanalyticScore REST API
 
-
-## Setup
-
-### Web Applications
-
-Include the following two script tags.
-```
-    <script src="https://unpkg.com/@sassoftware/restaf/dist/restaf.min.js"></script>
-
-    <script src="https://unpkg.com/@sassoftware/restaflib/dist/restaflib.min.js"></script>
-```
-
-Two globals restaf and restaflib will be available for use in your script tags.
-
-### Nodejs application
-Install restaf and restaflib using the following command
-
-```
-    npm install @sassoftware/restaf @sassoftware/restaflib
-```
 
