@@ -4,6 +4,7 @@
    - [Introduction][restafintroduction]
    - [Background][restafbackground]
    - [Current document][maindoc]
+   - [Useful configuration tips][usefultips]
 * restaflib
 
    - [Introduction][restaflibIntroduction]
@@ -88,3 +89,4 @@
 [getReportImage]: https://github.com/sassoftware/restaf/wiki/getReportImage
 [getReportUri]: https://github.com/sassoftware/restaf/wiki/getReportUri
 
+[usefultips]: https://github.com/sassoftware/restaf/wiki/usefulTips

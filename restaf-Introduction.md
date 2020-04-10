@@ -16,14 +16,12 @@ to reduce the responses from the server into a standard form, and it also manage
 Use restAF to exploit SAS® Cloud Analytic Services (CAS), compute server, SAS® Visual Analytics,
 and other key capabilities of SAS Viya in a very consistent manner with minimal coding.
 
-
-
-
 ## Introduction
 
 The concepts and usage of restAF are explained through examples. 
 
 restAF makes writing applications with SAS REST API simple
+
 * A small set of methods to make API calls
 * Reduces the information to readily useable parts
 * Manages the data for the application in a central store for one version of truth
@@ -34,11 +32,12 @@ With restAF, you focus on your application and not on the nitty-gritty details o
 returned results and HTTP codes, parsing the returned payload, managing the data, and so on.
 
 ## Key technologies
+
 restAF uses three key libraries(among others) that you are probably familiar with.
 
-1.	[redux-saga](https://redux-saga.js.org/)
-2.	[immutable-js](https://facebook.github.io/immutable-js/docs/#/)
-3.	[axios](https://github.com/axios/axios)
+1. [redux-saga](https://redux-saga.js.org/)
+2. [immutable-js](https://facebook.github.io/immutable-js/docs/#/)
+3. [axios](https://github.com/axios/axios)
 
 I am extremely grateful to the developers of these packages for their wonderful contributions.
 
