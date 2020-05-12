@@ -31,7 +31,6 @@ CLIENTID=sas.ec or a valid clientid( appears that sas.ec is shipped as a default
 CLIENTSECRET=
 ```
 
-
 ---
 
 ## **Interactive mode**
@@ -48,7 +47,7 @@ npx @sassoftware/registerclient --env <your-env-file>
 This will start an interactive session where you can issue commands. Use the exit command to end the session.
 Enter the following command:
 
-```
+```sh
 logon
 ```
 
@@ -71,10 +70,11 @@ Once you are logged on you can issue the commands discussed below.
 ---
 
 ### Examples
-```
-Create a password flow clientid=> add raf -t password -s raf 
+
+```txt
+Create a password flow clientid=> add raf -t password -s raf
 Create an implicit flow clientid=> add appi -t implicit -r http://localhost:8080/callback
-Create a authorization_code flow clientid=> add appc -t authorization_code -s mysecret -r http://localhost:8080/callback
+Create a authorization_code flow clientid=> add appc -t authorization_code -s mysecret -r http://localhost:8080/yourappname
 
 list clientids including all microservices=> list all
 list user clientids=> list
@@ -82,11 +82,12 @@ list user clientids=> list
 del clientid=> del appc
 
 ```
+
 ## **Batch mode**
 
 ---
 
-This mode is useful when you want to run these commands as part of some process. I use them to setup all my clientids when I am configuring a new server
+This mode is useful when you want to run these commands as part of some process. I use them to setup all my clientids when I am configuring a new server so that all my apps can run on it.
 
 Create a version of the register.env file with two additional keys - USER and PASSWORD
 
@@ -112,7 +113,7 @@ The cmd file is a list of the commands(see below). They are executed in order.
 ```text
 list
 add app1 -t implicit -r http://localhost:5000/app1
-add app2 -t authorization_code -s mysecret -r http://localhost:5000/callback
+add app2 -t authorization_code -s mysecret -r http://localhost:5000/viyaapp
 list
 ```
 
@@ -128,8 +129,9 @@ access_token_validity: 86400,
 'use-session': true
 
 ```
+
 This can be changed with the config command
 
-```
-config <name of your config file> 
+```sh
+config <name of your config file>
 ```

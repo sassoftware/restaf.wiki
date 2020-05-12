@@ -1,108 +1,144 @@
+
 ## Introduction
 
-One of the common activities is to upload different contents to Viya Server. The [viyacaddy package](https://github.com/sassoftware/restaf/tree/gen2/packages/viyacaddy) is a cli for uploading
+One of the common activities is to import and export different contents in a Viya Server. The [viyacaddy package](https://github.com/sassoftware/restaf/tree/gen2/packages/viyacaddy) is make this job a little easier for a select set of data.
 
-- sashdat files
-- sas7bdat files
-- csv
-- astore files
-- datastep code to a model table
-- ds2 code to a model table.
+This cli is useful for:
 
-This code is a good example of using SAS Viya REST API with restaf.
+1. Exporting selected VA reports as json files.
 
-This cli is useful:
-  1. To prime your new Viya server with data and models.
-  2. To update data as part of some process flow.
-  3. Many users extract the scoring code from their development server and load it into another Viya Server - this use-case was the original motivation for this application. 
+2. Importing Va reports stored as json files
 
-## Install
+3. Importing hdat, sas7bat, csv files into CAS
 
-Install the cli with the following command
+4. Importing .sas and .ds2 files into sashdat (for use with scoring actions)
 
-```script
-npm install -g @sassoftware/viyacaddy
-```
+## Installing the cli
 
-This installs the cli as a global command.
+You can install the cli as follows:
 
-## Configuration
+     npm install -g @sassoftware/viyacaddy
 
-Create an env file with some name(ex: caddy.env) of the following form:
+You can also install it in a docker (see below)
 
-```
-AUTHFLOW=password
-CLIENTID= < your password flow clientid >
-CLIENTSECRET=< your client secret >
-VIYA_SERVER=< your viya server >
+## Usage
 
-```
+The cli can be run in interactive mode or in "batch" mode.
 
----
-## Interactive mode
----
-Issue the following commands to start the application
+### Interactive mode
 
-```
-set RESTAFENV=caddy.env
-npx @sassoftware/viyacaddy
-```
-or you can also do the following:
+      npx @sassoftware/viyacaddy --env <your-env-file>
 
-``` 
-npx @sassoftware/viyacaddy --env caddy.env
-```
-This will start an interactive session where you can issue commands. Use the exit command to end the session.
+You will get prompt to enter commands.
 
-Use the logon command to connect to your Viya Server.
+The env file has the following format
 
-```
-logon
-```
+    ```env
+    VIYA_SERVER=http://your-viya-server
+    CLIENTID=<a password client>
+    CLIENTSECRET=<a client secret>
+    ```
 
-You will be prompted for your userid and password.
-Once you are logged on you can issue the commands discussed below.
+Note that the default clientid sas.ec (no secret)can be used (consult your SAS Administrator).
 
-## Currently supported commands
+### Batch mode
 
-- help <cmd>  == display help on the console
-- logon == user will be promoted for userid and password and authenticated with the server
-- upload --file input-file --output output-file  == the input file is uploaded to cas with the specified output name. The form of the output table depends on the type(extension) of file being uploaded.
+      npx @sassoftware/viyacaddy --env <your-env-file> -- file <cmdfile>
+
+The env file is now augmented with an userid and password as follows:
+
+    ```env
+        VIYA_SERVER=http://your-viya-server
+        CLIENTID=<a password client>
+        CLIENTSECRET=<a client secret>
+        USER=username
+        PASSWORD=password
+        ```
+You can use a previously generated token instead of userid and password. Create a token and save it in some file (say mytoken) and modify the env file as follows
+
+    ```env
+        VIYA_SERVER=http://your-viya-server
+        CLIENTID=<a password client>
+        CLIENTSECRET=<a client secret>
+        TOKEN_FILE=mytoken
+        ```
+
+The cmdfile is a text file with a list of valid viyacaddy commands. These commands are executed in parallel.
+
+## Current commands
+
+When data or report is imported, the cli will delete any existing file and create the new one.
+Also the new data will not be loaded into memory. That task is left to the applications that will use the tables and reports that are imported.
+
+### Basic commands
+
+- logon - to logon to Viya. This command will prompt for username and password
+- exit  - to exit the cli
+- help  - get help on commands
+
+### Utility
+
+- caslibs  -- lists the names of all caslibs
+
+### Tables command
+
+- tables import   -- to import hdat, b7dat,csv, astore, ds2 and sas files into cas tables in a caslib
+
+        tables import <input directory> <list of files|*> -c <caslib>
 
 
-Examples
+- tables list -- to list the names of the tables in a specific caslib
 
-```script
+        tables list <caslib>
 
-upload --file mymodel.sas --output public.mymodel
-upload --file cooldata.sas7bdat --output public.cooldata
-upload --file cars.csv --output casuser.cars1
-upload --file irismodel.astore --output models.irismodel
-upload --file irismode.ds2 --output public.irismodel
-upload --file sales.sashdat --output public.sales
+### Reports command
 
-```
+- Import VA reports from specified directory into a SAS Viya folder
 
+         reports import <input directory> <list of names|*> -f <folder>
 
-### Note on output based on file type
+- Export VA reports in json format to specified directory
 
-- sasb7dat,sashdat,csv -- sashdat file 
+         reports export  <list of reports> -d <directory-to-store-reports>
+
+- List reports in VA
+
+         reports list   -- list the names of all the reports
+
+### Notes on imported tables
+
+- sasb7dat,sashdat,csv -- sashdat file
 - astore -- sashdata file (schema: _index_ , _state_)
 - sas, ds2 -- sashdat - "model" table that can be executed with datastep.runCodeTable and ds2.runModel actions.(schema: modelName, dataStepsrc|ds2Src)
-- casl -- Expect support soon
 
-Data points:
-  - All names are lower-cased
-  - The tables are saved and not loaded into memory. This should be done by the application using these tables
+## Examples
 
-## Batch mode
+    ```script
+    reports import ./reportfiles a.json b.json -f Public <-- import a.json and b.json from 
+    
+    reportfiles directory into Public folder
+    
+    reports import ./reportfiles * -f Public <-- import all files from reportfiles directory into Public folder
+   
+    reports import ./reportfiles 'a report with spaces'  -f Public <-- If file name has spaces enclose the name in quotes
+    
+    reports export a b -d ./reportfiles <-- export reports a and b as json files into the reportsfiles directory
 
-This mode is useful when you want to run these commands as part of some batch process.
-The cmds are read from a cmdfile and executed in parallel. The cmd file is a text file with one command per line.
-For an example see [this](https://github.com/sassoftware/restaf/blob/gen2/packages/viyacaddy/cmdList.txt)
+    reports list <-- list all the reports available to the user
+    
+    tables import  ./data  iris.csv retails.sas7bdat -c Public <-- import the two files from data directory into Public caslib
+    
+    tables import  ./data  *  -c Public <-- import all the files in data directory into Public caslib
 
-To execute in batch mode issue the following command
+    tables list public <-- list names of tables in the public caslib
 
-```
-npx @sassoftware/viyacaddy --file your-cmd-file --env <your env file>
-```
+    ```
+
+## Sample cmdfile
+
+Here is a sample command file
+
+    ```txt
+    reports import c:/public/dev/reports * -f Public
+    tables import ../../data Cluster_SDOH6.sas -c public
+    ```
