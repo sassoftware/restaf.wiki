@@ -13,6 +13,8 @@ This cli is useful for:
 
 4. Importing .sas and .ds2 files into sashdat (for use with scoring actions)
 
+5. Importing .astore and .sasast files into sashdat
+
 ## Installing the cli
 
 You can install the cli as follows:
