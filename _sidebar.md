@@ -47,7 +47,7 @@
 
 
 * Interactive CLI
-   - [Upload content to cas server][uploadtocasserver]
+   - [Import and Export to Viya][uploadtocasserver]
    - [Managing clientids][registerclients]
 
 * Special Topics
@@ -64,7 +64,7 @@
 [masscore]: https://github.com/sassoftware/restaf/wiki/Scoring-with-MAS
 [casscore]: https://github.com/sassoftware/restaf/wiki/Scoring-in-the-Cas-Server
 [castablebrowser]: https://github.com/sassoftware/restaf/wiki/Browsing-a-Cas-Table
-[uploadtocasserver]: https://github.com/sassoftware/restaf/wiki/Upload-to-cas-server
+[uploadtocasserver]: https://github.com/sassoftware/restaf/wiki/import-export
 [configurequickstart]: https://github.com/sassoftware/restaf/wiki/Configuring-SAS-Viya-AWS-Quick-Start-for-serverless-functions
 [registerclients]: https://github.com/sassoftware/restaf/wiki/Managing-clientids
 
