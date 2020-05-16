@@ -7,18 +7,19 @@ The user of this app must have admin rights.
 ---
 ---
 
-## **Install**
+## Install
 
 ---
 
 ```sh
 npm install -g @sassoftware/registerclient
+```
 
 ---
 
 This installs the cli as a global command
 
-## **Configuration**
+## Configuration
 
 ---
 
@@ -54,36 +55,37 @@ Once you are logged on you can issue the commands discussed below.
 
 ## List of commands
 
-- logon - logon on to Viya server
-- list \<all\> - list current user-defined clientids. Use all option to additionally list system clientids
-- delete clientid - delete the specified clientid( always returns 404 but work - no idea why)
-- add clienid \< options \> - add a new clientid
+- **logon** - logon on to Viya server. You will be prompted for userid and password
+- **list \<all\>** - list current user-defined clientids. Use all option to additionally list system clientids
+- **del clientid** - delete the specified clientid( always returns 404 but work - no idea why)
+- **add clientid** \< options \> - add a new clientid
 
 ### Options for the add command
 
-- -t  == grant type ==  typically one of these: password | implicit | authorization_code)
-- -s  == secret whatever you want(valid for password and authorization_code)
-- -r  == redirect_uri == valid for implicit and authorization_code(if multiple redirects separate them by comma(,))
+- **-t**  == grant type ==  typically one of these: password | implicit | authorization_code)
+- **-s**  == secret whatever you want(valid for password and authorization_code)
+- **-r**  == redirect_uri == valid for implicit and authorization_code(if multiple redirects separate them by comma(,))
 
 ---
 
 ### Examples
 
-
 1. Create a password flow clientid
     - add raf -t password -s raf
 
-2. Create an implicit flow clientid 
+2. Create an implicit flow clientid
     - add appi -t implicit -r <http://localhost:8080/callback>
 
 3. Create a authorization_code flow clientid
-    - add appc -t authorization_code -s mysecret -r <http://localhost:8080/yourappname>
+    - add appc -t authorization_code -s mysecret -r <http://localhost:8080/yourappname>,<https://localhost:443/yourappname>
 
-4. list clientids including all microservices
+4. list clientids including all SAS microservices clientids
     - list all
-list user clientids=> list
 
-5. del clientid
+5. list user clientids
+    - list
+
+6. delete a specific client
     - del appc
 
 ## **Batch mode**
@@ -109,7 +111,7 @@ Run the following command
 npx @sassoftware/registerclient --file yourcmdfile --env <your-env-file>
 ```
 
-The cmd file is a list of the commands(see below). They are executed in order.
+The cmd file contains a list of the commands(see below). They are executed in order.
 
 ```text
 list
@@ -122,7 +124,7 @@ list
 
 The current configuration for all clientids is shown below:
 
-```js
+```json
 scope: ['openid', '*'],
 resource_ids: 'none',
 autoapprove: true,
