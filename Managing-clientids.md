@@ -11,7 +11,7 @@ The user of this app must have admin rights.
 
 ---
 
-```script
+```sh
 npm install -g @sassoftware/registerclient
 
 ---
@@ -24,7 +24,7 @@ This installs the cli as a global command
 
 Create an env file ( call it register.env) with the following content
 
-```env
+```ini
 VIYA_SERVER=http://<your viyaserver>
 AUTHTYPE=password
 CLIENTID=sas.ec or a valid clientid( appears that sas.ec is shipped as a default clientid)
@@ -38,10 +38,8 @@ CLIENTSECRET=
 ---
 Start the interactive session with this command:
 
-```script
-
+```sh
 npx @sassoftware/registerclient --env <your-env-file>
-
 ```
 
 This will start an interactive session where you can issue commands. Use the exit command to end the session.
@@ -57,7 +55,7 @@ Once you are logged on you can issue the commands discussed below.
 ## List of commands
 
 - logon - logon on to Viya server
-- list \<all\> - list current clientid. Use all option to include system clientids
+- list \<all\> - list current user-defined clientids. Use all option to additionally list system clientids
 - delete clientid - delete the specified clientid( always returns 404 but work - no idea why)
 - add clienid \< options \> - add a new clientid
 
@@ -71,17 +69,22 @@ Once you are logged on you can issue the commands discussed below.
 
 ### Examples
 
-```txt
-Create a password flow clientid=> add raf -t password -s raf
-Create an implicit flow clientid=> add appi -t implicit -r http://localhost:8080/callback
-Create a authorization_code flow clientid=> add appc -t authorization_code -s mysecret -r http://localhost:8080/yourappname
 
-list clientids including all microservices=> list all
+1. Create a password flow clientid
+    - add raf -t password -s raf
+
+2. Create an implicit flow clientid 
+    - add appi -t implicit -r <http://localhost:8080/callback>
+
+3. Create a authorization_code flow clientid
+    - add appc -t authorization_code -s mysecret -r <http://localhost:8080/yourappname>
+
+4. list clientids including all microservices
+    - list all
 list user clientids=> list
 
-del clientid=> del appc
-
-```
+5. del clientid
+    - del appc
 
 ## **Batch mode**
 
@@ -91,7 +94,7 @@ This mode is useful when you want to run these commands as part of some process.
 
 Create a version of the register.env file with two additional keys - USER and PASSWORD
 
-```env
+```ini
 VIYA_SERVER=http://<your viyaserver>
 AUTHTYPE=password
 CLIENTID=sas.ec or a valid clientid( appears that sas.ec is shipped as a default clientid)
@@ -102,10 +105,8 @@ PASSWORD=<password>
 
 Run the following command
 
-```script
-
+```sh
 npx @sassoftware/registerclient --file yourcmdfile --env <your-env-file>
-
 ```
 
 The cmd file is a list of the commands(see below). They are executed in order.
@@ -133,5 +134,5 @@ access_token_validity: 86400,
 This can be changed with the config command
 
 ```sh
-config <name of your config file>
+config <path to your config file>
 ```
