@@ -18,11 +18,3 @@ You can set these thru SASEnvironment Manager if you have admin priveleges.
         http(s?)[:]\/\/([^\.]+\.)*acme\.com,http(s)*[:]\/\/localhost([:])*\d*
 
 ```
-
-A special note on self-signed certificates in Viya Server
-
-If your Viya server has the self-signed certificate then use this option with store.initStore
-
-```js
-let store = restaf.initStore({rejectUnauthorized: false});
-```
