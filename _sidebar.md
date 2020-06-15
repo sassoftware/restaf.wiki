@@ -3,6 +3,7 @@
 * restaf
    - [Introduction][restafintroduction]
    - [Background][restafbackground]
+   - [Authentication][authenticationnotes]
    - [Current document][maindoc]
    - [Useful configuration tips][usefultips]
 * restaflib
@@ -56,6 +57,7 @@
 [maindoc]: https://github.com/sassoftware/restaf/wiki/restaf---Building-Applications-with-SAS-REST-API-made-simple
 [restafintroduction]: https://github.com/sassoftware/restaf/wiki/restaf-Introduction
 [restafbackground]: https://github.com/sassoftware/restaf/wiki/restaf-Background
+[authenticationnotes]: https://github.com/sassoftware/restaf/wiki/authentication
 
 [casActionRune]: https://github.com/sassoftware/restaf/wiki/Executing-a-cas-action
 [caslrune]: https://github.com/sassoftware/restaf/wiki/Scripting-on-the-Cas-Server
