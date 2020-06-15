@@ -43,16 +43,15 @@
    - Reports Related Functions
       - [findReport: Get the uri for a specific report][findReport]
       - [getReportImage: Get an image of a specific report][getReportImage]
-      - [getReportUri: Get the uri of  specific report][getReportUri]
 
 
 * Interactive CLI
    - [Import and Export to Viya][uploadtocasserver]
    - [Managing clientids][registerclients]
 
-* Special Topics
-   - [Configure AWS Viya Quick Start for Serverless functions][configurequickstart]
-
+* Special Topic
+    - [Configure AWS Viya Quick Start for Serverless functions][configurequickstart]
+    * [Developing apps to run in VA's DDC][vaddc]
 
 [maindoc]: https://github.com/sassoftware/restaf/wiki/restaf---Building-Applications-with-SAS-REST-API-made-simple
 [restafintroduction]: https://github.com/sassoftware/restaf/wiki/restaf-Introduction
@@ -67,7 +66,6 @@
 [uploadtocasserver]: https://github.com/sassoftware/restaf/wiki/import-export
 [configurequickstart]: https://github.com/sassoftware/restaf/wiki/Configuring-SAS-Viya-AWS-Quick-Start-for-serverless-functions
 [registerclients]: https://github.com/sassoftware/restaf/wiki/Managing-clientids
-
 
 [restaflibIntroduction]: https://github.com/sassoftware/restaf/wiki/restaflib-introduction
 [casSetup]: https://github.com/sassoftware/restaf/wiki/casSetup
@@ -90,3 +88,4 @@
 [getReportUri]: https://github.com/sassoftware/restaf/wiki/getReportUri
 
 [usefultips]: https://github.com/sassoftware/restaf/wiki/usefulTips
+[vaddc]: https://github.com/sassoftware/restaf/wiki/vaddc
