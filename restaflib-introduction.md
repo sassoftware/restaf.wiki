@@ -9,6 +9,7 @@ restaflib is a helper library built on top of restaf to simplify very common sce
 - Scoring with a model published to MAS(MicroAnalytic Service)
 - Browsing thru a CAS Table
 - Executing a SAS program using compute Service and retrieving the results.
+- Upload data to CAS
 
 These scenarios are discussed in this section.
 
@@ -103,7 +104,7 @@ Calls cas server and returns the results(async)
 | session| <code>object</code>| cas session |
 | source | <code>string</code>| path to source data |
 | output | <code>string</code>| caslib.name |
-| sav
+| save   | <code>boolean</code>| if true save data, default is false|
 | logonPayload | <code>object</code> | if not null, then use this logon to Viya |
 <a name="module_casTableToJson"></a>
 
