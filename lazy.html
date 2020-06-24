@@ -4,7 +4,7 @@
 <p>One of the great strengths of SAS Viya is the large collection of REST APIs that allow customers to integrate SAS Viya capabilities into their applications. Using these APIs, the user’s applications access the full complement of SAS Viya capabilities - data preparation, analysis and reporting.</p>
 <p>Just about every SAS Viya application will call a few key services to do the heavy lifting on the Viya server. The figure below shows these typical patterns.</p>
 <figure>
-<embed src="./0edee599d17341818b78b07b1883f8ff58e38d0a.shtml" /><figcaption>Common Scenarios</figcaption>
+<embed src="./b7fc6be69390eb13342ccd008c45c9e5b5411323.shtml" /><figcaption>Common Scenarios</figcaption>
 </figure>
 <p>How many times does one have to write the same code to call different REST APIs when those are all similar, but for the payload? How many times does one to have to write code to “reduce” the JSON response to be useful in presentations?</p>
 <p>This article discusses ways you can become one a smart lazy Viya Application developer. <br/></p>
@@ -40,8 +40,8 @@
 <h2 id="contents">Contents</h2>
 <p>For fast access to specific sections use these links</p>
 <ul>
-<li><a href="#run-traditional-sas-programs-on-server">SAS Programs</a></li>
-<li><a href="#run-cas-actions">Run Cas Actions</a></li>
+<li><a href="#run-traditional-sas-programs-on-server">Run Traditional SAS Programs on Server</a></li>
+<li><a href="#run-cas-action">Run Cas Actios</a></li>
 <li><a href="#upload-data-to-cas">Upload Data to CAS</a></li>
 <li><a href="#run-casl-script-on-server">Run CASL Script on Server</a></li>
 <li><a href="#score-with-mas">Score with MAS</a></li>
@@ -232,7 +232,8 @@ tablename, direction);</code></pre>
 <span id="cb14-19"><a href="#cb14-19"></a>      <span class="op">...</span> <span class="at">process</span> results <span class="op">...</span></span></code></pre></div>
 <p>A simpler way is to use the casUpload method, described in the next section. <br/> <br/></p>
 <hr />
-<h2 id="upload-data-to-cas">## Upload Data to CAS</h2>
+<h2 id="upload-data-to-cas">Upload Data to CAS</h2>
+<hr />
 <p>The casUpload method handles the common scenario of loading CSV  into CAS for further processing.</p>
 <h3 id="setup-cassetup-1"><strong>Setup: casSetup</strong></h3>
 <p>This method creates a CAS Session.</p>
@@ -371,7 +372,7 @@ modelName,scenario, step);</code></pre>
 <span id="cb23-25"><a href="#cb23-25"></a>  <span class="dt">_leaf_id_</span>                 <span class="op">:</span> <span class="dv">2</span> }</span></code></pre></div>
 <p><br/> <br/></p>
 <hr />
-<h2 id="score-with-cas">## Score with CAS</h2>
+<h2 id="score-with-cas">Score with CAS</h2>
 <p> </p>
 <p>Models can be published to different destinations. MAS is one of the destinations. The CAS server is also a valid destination.</p>
 <p>The caslScore method is used to score models published to a CAS destination.</p>
