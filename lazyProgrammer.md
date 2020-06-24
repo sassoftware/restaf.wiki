@@ -1,8 +1,8 @@
 # Lazy Programmer's Guide to SAS Viya Applications
 
-Philipp Lenssen in an article titled "[*[Why Good Programmers Are Lazy
+Philipp Lenssen in an article titled "[Why Good Programmers Are Lazy
 and
-Dumb]{.underline}*](http://blogoscoped.com/archive/2005-08-24-n14.html)"
+Dumb](http://blogoscoped.com/archive/2005-08-24-n14.html)"
 writes:
 
 ***Lazy**, because only lazy programmers will want to write the kind of
@@ -12,7 +12,7 @@ avoiding redundancy, the enemy of software maintenance and flexible
 refactoring. Mostly, the tools and processes that come out of this
 endeavor fired by laziness will speed up the production. This makes a
 lazy programmer a good programmer....*
-
+<br/>
 **From a SAS Viya Application developer's perspective**
 
 One of the great strengths of SAS Viya is the large collection of REST
@@ -33,6 +33,7 @@ times does one to have to write code to "reduce" the JSON response to be
 useful in presentations?
 
 This article discusses ways you can become one a  smart lazy Viya Application developer.
+<br/>
 
 ## Tools for lazy programmer
 
@@ -56,6 +57,7 @@ development.
 Code developed with these libraries run in a browser or a nodejs
 application. All the examples shown in this article run in either
 scenario.
+<br/>
 
 ## Using the libraries
 
@@ -72,6 +74,7 @@ Include the following two script tags.
 
 Two globals restaf and restaflib will be available for use in your
 script tags.
+<br/>
 
 ### Node.js application
 
@@ -100,14 +103,29 @@ look like this:
 Please refer to the [[authentication page of the restaf
 repository]{.underline}](https://github.com/sassoftware/restaf/wiki/authentication)
 for details on how the logon method works.
+<br/>
 
 ## Contents
 
+For fast access to specific sections use these links
+
+- [SAS Programs](sas-programs)
+- [Run Cas Actions](run-cas-actions)
+- [Upload Data to CAS](upload-data-to-cas)
+- [Run CASL Script on Server](run-casl-script-on-server)
+- [Score with MAS](score-with-mas)
+- [Score with CAS](score-with-cas)
+- [Scoring with CAS actions ](scoring-with-cas-actions)
+- [Embed VA reports](embed-va-reports)
+- [Other common scenarios](other-common-scenaios)
+
 The rest of article explains how one can program for the common scenarios shown in the figure above.
+<br/>
+<br/>
 
 ---
 
-## Running Traditional SAS Programs on the server
+## SAS Programs 
 
 ---
 
@@ -134,7 +152,7 @@ The parameters are:
 -   *contextName* - (optional) if not specified the first context in
     the list is used
 
- 
+
 ### **Run: computeRun**
 
 This method executes the specified code on the server
@@ -281,6 +299,9 @@ The result from the computeFetchData has the following schema:
         await store.apiCall(computeSession.links('delete'));
     }
 
+<br/>
+<br/>
+
 ---
 
 ## Run CAS action
@@ -386,6 +407,8 @@ example for uploading a cars.csv file to casuser.cars:
 
 A simpler way is to use the casUpload method, described in the next
 section.
+<br/>
+<br/>
 
 ---
 
@@ -441,6 +464,8 @@ for more details.
 
      };
 ```
+<br/>
+<br/>
 
 ---
 
@@ -513,6 +538,8 @@ your catch block. The key elements of the response are:
       await store.apiCall(session.links('delete'));
      }
 ```
+<br/>
+<br/>
 
 ---
 
@@ -610,6 +637,8 @@ A sample result is:
   _leaf_id_                 : 2 }
 
 ```
+<br/>
+<br/>
 
 ---
 
@@ -679,6 +708,8 @@ The result is a Javascript object with the data returned from scoring. In the ex
 
 
 ```
+<br/>
+<br/>
 
 ---
 
@@ -747,6 +778,8 @@ async function example() {
 };
 
 ```
+<br/>
+<br/>
 
 ---
 
@@ -786,6 +819,19 @@ This method returns the URI for the selected report.
 
 returns an array of the form [name-of-your-report,
 uri-for-that-report]
+
+### **Example**
+
+Here is a sample code to set the properties for a sas-report tag with an id of report0
+
+```js
+    objectElement =  document.getElementById('report0');
+    objectElement.authenticationType ="credentials";
+    objectElement.url           = host;/* the url for the Viya server*/
+    objectElement.reportUri     = reportsList[0].uri;
+```
+<br/>
+<br/>
 
 ---
 
@@ -833,12 +879,15 @@ async function listReports(store) {
 
 };
 ```
+<br/>
+<br/>
 
 ---
 
 ## Finally
 
 ---
+
 SAS Viya REST APIs allow developers to do a lot more than what was
 discussed in this article. Users can use restaf and more wrapper
 libraries like restaflib to build full applications. These libraries are
@@ -846,6 +895,8 @@ available as open source at
 [https://github.com/sassoftware](https://github.com/sassoftware)
 
 Please feel free to clone these and modify them as you see fit.
+<br/>
+<br/>
 
 ---
 
