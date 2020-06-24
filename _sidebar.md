@@ -6,7 +6,7 @@
    - [Authentication][authenticationnotes]
    - [Current document][maindoc]
    - [Useful configuration tips][usefultips]
-   - [Lazt Programmer's Guide to SAS Viya Applications][lazy]
+   - [Lazy Programmer's Guide to SAS Viya Applications][lazy]
 * restaflib
 
    - [Introduction][restaflibIntroduction]
