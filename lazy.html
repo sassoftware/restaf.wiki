@@ -4,7 +4,7 @@
 <p>One of the great strengths of SAS Viya is the large collection of REST APIs that allow customers to integrate SAS Viya capabilities into their applications. Using these APIs, the user’s applications access the full complement of SAS Viya capabilities - data preparation, analysis and reporting.</p>
 <p>Just about every SAS Viya application will call a few key services to do the heavy lifting on the Viya server. The figure below shows these typical patterns.</p>
 <figure>
-<embed src="./c6555fc13268ad238a404226979f16321d674c09.shtml" /><figcaption>Common Scenarios</figcaption>
+<embed src="./0edee599d17341818b78b07b1883f8ff58e38d0a.shtml" /><figcaption>Common Scenarios</figcaption>
 </figure>
 <p>How many times does one have to write the same code to call different REST APIs when those are all similar, but for the payload? How many times does one to have to write code to “reduce” the JSON response to be useful in presentations?</p>
 <p>This article discusses ways you can become one a smart lazy Viya Application developer. <br/></p>
@@ -36,25 +36,25 @@
 <span id="cb3-6"><a href="#cb3-6"></a>    <span class="op">.</span><span class="fu">catch</span>(err <span class="kw">=&gt;</span> {</span>
 <span id="cb3-7"><a href="#cb3-7"></a>        <span class="op">...</span><span class="at">handle</span> errors<span class="op">...</span></span>
 <span id="cb3-8"><a href="#cb3-8"></a>    })</span></code></pre></div>
-<p>Please refer to the <a href="https://github.com/sassoftware/restaf/wiki/authentication"><span class="underline">authentication page of the restaf repository</span></a> for details on how the logon method works. <br/></p>
+<p>Please refer to the <a href="https://github.com/sassoftware/restaf/wiki/authentication">authentication page of the restaf repository</a> for details on how the logon method works. <br/></p>
 <h2 id="contents">Contents</h2>
 <p>For fast access to specific sections use these links</p>
 <ul>
-<li><a href="sas-programs">SAS Programs</a></li>
-<li><a href="run-cas-actions">Run Cas Actions</a></li>
-<li><a href="upload-data-to-cas">Upload Data to CAS</a></li>
-<li><a href="run-casl-script-on-server">Run CASL Script on Server</a></li>
-<li><a href="score-with-mas">Score with MAS</a></li>
-<li><a href="score-with-cas">Score with CAS</a></li>
-<li><a href="scoring-with-cas-actions">Scoring with CAS actions</a></li>
-<li><a href="embed-va-reports">Embed VA reports</a></li>
-<li><a href="other-common-scenaios">Other common scenarios</a></li>
+<li><a href="#run-traditional-sas-programs-on-server">SAS Programs</a></li>
+<li><a href="#run-cas-actions">Run Cas Actions</a></li>
+<li><a href="#upload-data-to-cas">Upload Data to CAS</a></li>
+<li><a href="#run-casl-script-on-server">Run CASL Script on Server</a></li>
+<li><a href="#score-with-mas">Score with MAS</a></li>
+<li><a href="#score-with-cas">Score with CAS</a></li>
+<li><a href="#scoring-with-cas-actions">Scoring with CAS actions</a></li>
+<li><a href="#embed-va-reports">Embed VA reports</a></li>
+<li><a href="#other-common-scenarios">Other common scenarios</a></li>
 </ul>
 <p>The rest of article explains how one can program for the common scenarios shown in the figure above. <br/> <br/></p>
 <hr />
-<h2 id="sas-programs">SAS Programs</h2>
+<h2 id="run-traditional-sas-programs-on-server">Run Traditional SAS Programs on server</h2>
 <hr />
-<p>A traditional SAS program consists of PROC statements, data step, and macros. In SAS Viya this executes using the <a href="https://developer.sas.com/apis/rest/Compute/"><em><span class="underline">compute service</span></em></a>.</p>
+<p>A traditional SAS program consists of PROC statements, data step, and macros. In SAS Viya this executes using the <a href="https://developer.sas.com/apis/rest/Compute/">compute service</a>.</p>
 <p>The compute service API covers many different uses. The simplest and most common use cases are run a SAS job and view the ODS output, log, listing, and browse the generated tables.</p>
 <h3 id="setup-computesetup"><strong>Setup: computeSetup</strong></h3>
 <p>This method creates a compute service session.</p>
@@ -65,7 +65,7 @@
 <li><p><em>store</em> - restaf store object</p></li>
 <li><p><em>contextName</em> - (optional) if not specified the first context in the list is used</p></li>
 </ul>
-<p>  ### <strong>Run: computeRun</strong></p>
+<h3 id="run-computerun"><strong>Run: computeRun</strong></h3>
 <p>This method executes the specified code on the server</p>
 <p><em>Syntax</em></p>
 <pre><code>let computeSummary = await restaflib.computeRun(store, session, src, macros);</code></pre>
@@ -93,7 +93,7 @@
 <p>The results based on the value of type are:</p>
 <ul>
 <li><p><em>ods</em> - This returns a string that has the ODS output. This html can be passed to some component for display.</p></li>
-<li><p><em>log</em> - This returns all the log for this particular job. The content is an array of objects that follows the media type for [loglines] <a href="https://developer.sas.com/apis/rest/Compute/#tocSlogline"><em><span class="underline">log lines</span></em></a>.</p></li>
+<li><p><em>log</em> - This returns all the log for this particular job. The content is an array of objects that follows the media type for <a href="https://developer.sas.com/apis/rest/Compute">loglines</a></p></li>
 <li><p><em>listing</em> - This returns all the listings for this particular job with the same format as the log.</p></li>
 <li><p><em>tables</em> - This returns an array with the names of the tables from the job. Use this name to retrieve the actual records using the restaflib.computeFetchData method described below.</p></li>
 </ul>
@@ -208,7 +208,7 @@ tablename, direction);</code></pre>
 <span id="cb13-22"><a href="#cb13-22"></a></span>
 <span id="cb13-23"><a href="#cb13-23"></a>}<span class="op">;</span></span></code></pre></div>
 <h3 id="processing-results"><strong>Processing results</strong></h3>
-<p>The result of the action will vary based on the action. For more details, refer to the <a href="https://go.documentation.sas.com/?cdcId=pgmcdc&amp;cdcVersion=8.11&amp;docsetId=allprodsactions&amp;docsetTarget=titlepage.htm&amp;locale=en"><em><span class="underline">CAS Actions documentation</span></em></a>.</p>
+<p>The result of the action will vary based on the action. For more details, refer to the <a href="https://go.documentation.sas.com/?cdcId=pgmcdc&amp;cdcVersion=8.11&amp;docsetId=allprodsactions&amp;docsetTarget=titlepage.htm&amp;locale=en">CAS Actions documentation</a>.</p>
 <h3 id="notes-on-table.upload-action"><strong>Notes on table.upload action</strong></h3>
 <p>This action requires information be passed in the header. Below is an example for uploading a cars.csv file to casuser.cars:</p>
 <div class="sourceCode" id="cb14"><pre class="sourceCode js"><code class="sourceCode javascript"><span id="cb14-1"><a href="#cb14-1"></a>    <span class="kw">let</span> <span class="bu">JSON</span>\_Parameters <span class="op">=</span> {</span>
