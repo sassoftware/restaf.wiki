@@ -6,6 +6,7 @@
    - [Authentication][authenticationnotes]
    - [Current document][maindoc]
    - [Useful configuration tips][usefultips]
+   - [Lazt Programmer's Guide to SAS Viya Applications][lazy]
 * restaflib
 
    - [Introduction][restaflibIntroduction]
@@ -91,3 +92,4 @@
 
 [usefultips]: https://github.com/sassoftware/restaf/wiki/usefulTips
 [vaddc]: https://github.com/sassoftware/restaf/wiki/vaddc
+[lazy]: https://github.com/sassoftware/restaf/wiki/lazyProgrammer
