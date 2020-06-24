@@ -109,15 +109,15 @@ for details on how the logon method works.
 
 For fast access to specific sections use these links
 
-- [SAS Programs](#sas-programs)
+- [SAS Programs](#run-traditional-sas-programs-on-server)
 - [Run Cas Actions](#run-cas-actions)
-- [Upload Data to CAS](upload-data-to-cas)
+- [Upload Data to CAS](#upload-data-to-cas)
 - [Run CASL Script on Server](#run-casl-script-on-server)
 - [Score with MAS](#score-with-mas)
 - [Score with CAS](#score-with-cas)
-- [Scoring with CAS actions ](#scoring-with-cas-actions)
+- [Scoring with CAS actions](#scoring-with-cas-actions)
 - [Embed VA reports](#embed-va-reports)
-- [Other common scenarios](#other-common-scenaios)
+- [Other common scenarios](#other-common-scenarios)
 
 The rest of article explains how one can program for the common scenarios shown in the figure above.
 <br/>
@@ -125,7 +125,7 @@ The rest of article explains how one can program for the common scenarios shown 
 
 ---
 
-## SAS Programs 
+## Run Traditional SAS Programs on server
 
 ---
 
