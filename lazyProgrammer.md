@@ -100,8 +100,8 @@ look like this:
     })
 ```
 
-Please refer to the [[authentication page of the restaf
-repository]{.underline}](https://github.com/sassoftware/restaf/wiki/authentication)
+Please refer to the [authentication page of the restaf
+repository](https://github.com/sassoftware/restaf/wiki/authentication)
 for details on how the logon method works.
 <br/>
 
@@ -109,15 +109,15 @@ for details on how the logon method works.
 
 For fast access to specific sections use these links
 
-- [SAS Programs](sas-programs)
-- [Run Cas Actions](run-cas-actions)
+- [SAS Programs](#sas-programs)
+- [Run Cas Actions](#run-cas-actions)
 - [Upload Data to CAS](upload-data-to-cas)
-- [Run CASL Script on Server](run-casl-script-on-server)
-- [Score with MAS](score-with-mas)
-- [Score with CAS](score-with-cas)
-- [Scoring with CAS actions ](scoring-with-cas-actions)
-- [Embed VA reports](embed-va-reports)
-- [Other common scenarios](other-common-scenaios)
+- [Run CASL Script on Server](#run-casl-script-on-server)
+- [Score with MAS](#score-with-mas)
+- [Score with CAS](#score-with-cas)
+- [Scoring with CAS actions ](#scoring-with-cas-actions)
+- [Embed VA reports](#embed-va-reports)
+- [Other common scenarios](#other-common-scenaios)
 
 The rest of article explains how one can program for the common scenarios shown in the figure above.
 <br/>
@@ -130,8 +130,8 @@ The rest of article explains how one can program for the common scenarios shown 
 ---
 
 A traditional SAS program consists of PROC statements, data step, and
-macros. In SAS Viya this executes using the [*[compute
-service]{.underline}*](https://developer.sas.com/apis/rest/Compute/).
+macros. In SAS Viya this executes using the [compute
+service](https://developer.sas.com/apis/rest/Compute/).
 
 The compute service API covers many different uses. The simplest and
 most common use cases are run a SAS job and view the ODS output, log,
@@ -208,8 +208,7 @@ The results based on the value of type are:
 
 -   *log* - This returns all the log for this particular job. The
     content is an array of objects that follows the media type for
-    \[loglines\] [*[log
-    lines]{.underline}*](https://developer.sas.com/apis/rest/Compute/#tocSlogline).
+    [loglines](https://developer.sas.com/apis/rest/Compute)
 
 -   *listing* - This returns all the listings for this particular job
     with the same format as the log.
@@ -375,8 +374,8 @@ let {session} = await restaflib.casSetup (store);
 ### **Processing results**
 
 The result of the action will vary based on the action. For more
-details, refer to the [*[CAS Actions
-documentation]{.underline}*](https://go.documentation.sas.com/?cdcId=pgmcdc&cdcVersion=8.11&docsetId=allprodsactions&docsetTarget=titlepage.htm&locale=en).
+details, refer to the [CAS Actions
+documentation](https://go.documentation.sas.com/?cdcId=pgmcdc&cdcVersion=8.11&docsetId=allprodsactions&docsetTarget=titlepage.htm&locale=en).
 
 ### **Notes on table.upload action**
 
