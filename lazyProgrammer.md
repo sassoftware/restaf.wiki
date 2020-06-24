@@ -749,7 +749,9 @@ async function example() {
 ```
 
 ---
+
 ## Embed VA reports
+
 ---
 
 A very common scenario is embedding SAS Visual Analytics reports in web
@@ -768,7 +770,7 @@ helps you get this information.
 ### **setup: addServices**
 
 Initialize access to the reports service. *Note, this is a method on the
-store*.
+store.
 
 *Syntax*
 
@@ -778,15 +780,17 @@ store*.
 
 This method returns the URI for the selected report.
 
-*Syntax*    
+*Syntax*
 
-    let reportList = restaflib.getReportUri(store, name-of-your-report);
+     let reportList = restaflib.getReportUri(store, name-of-your-report);
 
 returns an array of the form [name-of-your-report,
 uri-for-that-report]
 
 ---
+
 ## Other common scenarios
+
 ---
 
 ### **Listing items**
@@ -801,11 +805,11 @@ async function listReports(store) {
 
   //connect to reports microservice and get root links
 
-  let { reports } = await store.addServices(\'reports\');
+  let { reports } = await store.addServices('reports');
 
   //get the first list of reports
 
-  let result= await store.apiCall(reports.links(\'reports\'));
+  let result= await store.apiCall(reports.links('reports'));
 
   console.log(JSON.stringify(result.itemsList(), null,4));
 
@@ -815,7 +819,7 @@ async function listReports(store) {
 
   // do this loop while the service returns the next link
 
-  while ((next = result.scrollCmds(\'next\')) !== null) {
+  while ((next = result.scrollCmds('next')) !== null) {
 
     result = await store.apiCall(next);
 
@@ -831,6 +835,7 @@ async function listReports(store) {
 ```
 
 ---
+
 ## Finally
 
 ---
@@ -843,20 +848,22 @@ available as open source at
 Please feel free to clone these and modify them as you see fit.
 
 ---
+
 ## Links to other examples
+
 ---
 
 These are links to some  examples that might be useful for learning
 purposes:
 
-1.  Web application demos
+1. Web application demos
     [https://github.com/sassoftware/restaf-uidemos/tree/master/public](https://github.com/sassoftware/restaf-uidemos/tree/master/public)
 
-2.  nodejs demos -
+2. nodejs demos -
     [https://github.com/sassoftware/restaf/tree/2.0.0/packages/examples/testFunctions](https://github.com/sassoftware/restaf/tree/2.0.0/packages/examples/testFunctions)
 
-3.  AWS serverless function -
+3. AWS serverless function -
     [https://github.com/sassoftware/restaf/tree/2.0.0/packages/serverless-score/src](https://github.com/sassoftware/restaf/tree/2.0.0/packages/serverless-score/src)
 
-4.  Optimization application -
+4. Optimization application -
     [https://github.com/sassoftware/restaf/tree/2.0.0/packages/serverless-score/src](https://github.com/sassoftware/restaf/tree/2.0.0/packages/serverless-score/src)
