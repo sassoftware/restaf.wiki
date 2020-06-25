@@ -1,9 +1,7 @@
-# Lazy Programmer's Guide to Writing SAS Viya Applications
+# Lazy Programmer's Guide to Developing SAS Viya Applications
 <p>&nbsp;</p>
-Philipp Lenssen in an article titled "[Why Good Programmers Are Lazy
-and
-Dumb](http://blogoscoped.com/archive/2005-08-24-n14.html)"
-writes:
+Philipp Lenssen writes in an article titled 
+[Why Good Programmers Are Lazy and Dumb](http://blogoscoped.com/archive/2005-08-24-n14.html)
 
 **Lazy**, because only lazy programmers will want to write the kind of
 tools that might replace them in the end. Lazy, because only a lazy
@@ -57,7 +55,7 @@ scenario.
 
 ## Using the libraries
 
-**Web Applications**
+### Web Applications
 
 Include the following two script tags.
 
@@ -72,7 +70,7 @@ Two globals restaf and restaflib will be available for use in your
 script tags.
 &nbsp;
 
-**Node.js application**
+### Node.js application
 
 Install restaf and restaflib using the following command
 
@@ -80,8 +78,7 @@ Install restaf and restaflib using the following command
 npm install @sassoftware/restaf @sassoftware/restaflib
 ```
 
-
-**Program initialization**
+### Program initialization
 
 A typical initialization code(for both web and nodejs applications) will
 look like this:
@@ -107,7 +104,7 @@ for details on how the logon method works.
 For fast access to specific sections use these links
 
 - [SAS Programs](#run-traditional-sas-programs-on-server)
-- [Run Cas Actions](#run-cas-actions)
+- [Run Cas Actions](#run-cas-action)
 - [Upload Data to CAS](#upload-data-to-cas)
 - [Run CASL Script on Server](#run-casl-script-on-server)
 - [Score with MAS](#score-with-mas)
