@@ -1,18 +1,17 @@
-# Lazy Programmer's Guide to SAS Viya Applications
-
+# Lazy Programmer's Guide to Writing SAS Viya Applications
+<p>&nbsp;</p>
 Philipp Lenssen in an article titled "[Why Good Programmers Are Lazy
 and
 Dumb](http://blogoscoped.com/archive/2005-08-24-n14.html)"
 writes:
 
-***Lazy**, because only lazy programmers will want to write the kind of
+**Lazy**, because only lazy programmers will want to write the kind of
 tools that might replace them in the end. Lazy, because only a lazy
 programmer will avoid writing monotonous, repetitive code -- thus
 avoiding redundancy, the enemy of software maintenance and flexible
 refactoring. Mostly, the tools and processes that come out of this
-endeavor fired by laziness will speed up the production. This makes a
-lazy programmer a good programmer....*
-<br/>
+endeavor fired by laziness will speed up the production. This makes a lazy programmer a smart and efficient programmer.
+
 **From a SAS Viya Application developer's perspective**
 
 One of the great strengths of SAS Viya is the large collection of REST
@@ -30,10 +29,10 @@ typical patterns.
 How many times does one have to write the same code to call different
 REST APIs when those are all similar, but for the payload? How many
 times does one to have to write code to "reduce" the JSON response to be
-useful in presentations?
+useful in presentations?  
 
-This article discusses ways you can become one a  smart lazy Viya Application developer.
-<br/>
+You too can become a **smart lazy programmer** by using the tools discussed in this article. Spend less time writing code that writes itself, spend more time solving the real business problems and then spend more time enjoying the "lazy hazy days of summer".
+
 
 ## Tools for lazy programmer
 
@@ -50,18 +49,15 @@ development.
     in a repeating pattern regardless of which service the application
     is using.
 
-2. [restaflib](https://github.com/sassoftware/restaf/wiki/restaflib-introduction)
-    is a helper library built on top of restaf to simplify the common
-    patterns described above.
-
+2. [restaflib](https://github.com/sassoftware/restaf/wiki/restaflib-introduction) is a helper library built on top of restaf to simplify the common patterns described above.
+<p>&nbsp;</p>
 Code developed with these libraries run in a browser or a nodejs
 application. All the examples shown in this article run in either
 scenario.
-<br/>
 
 ## Using the libraries
 
-### Web Applications
+**Web Applications**
 
 Include the following two script tags.
 
@@ -74,24 +70,25 @@ Include the following two script tags.
 
 Two globals restaf and restaflib will be available for use in your
 script tags.
-<br/>
+&nbsp;
 
-### Node.js application
+**Node.js application**
 
 Install restaf and restaflib using the following command
 
-``` sh
+```sh
 npm install @sassoftware/restaf @sassoftware/restaflib
 ```
 
-### Program initialization
+
+**Program initialization**
 
 A typical initialization code(for both web and nodejs applications) will
 look like this:
 
 ```js
   let store = restaf.initStore();
-  store.logon(lognPayload)
+  store.logon(logonPayload)
     .then (() =< {
         ...your code...
     })
@@ -103,7 +100,7 @@ look like this:
 Please refer to the [authentication page of the restaf
 repository](https://github.com/sassoftware/restaf/wiki/authentication)
 for details on how the logon method works.
-<br/>
+
 
 ## Contents
 
@@ -120,8 +117,8 @@ For fast access to specific sections use these links
 - [Other common scenarios](#other-common-scenarios)
 
 The rest of article explains how one can program for the common scenarios shown in the figure above.
-<br/>
-<br/>
+
+<p>&nbsp;</p>
 
 ---
 
@@ -143,7 +140,9 @@ This method creates a compute service session.
 
 *Syntax*
 
+```js
     let session = await restaflib.computeSetup(store, contextName);
+```
 
 The parameters are:
 
@@ -159,7 +158,9 @@ This method executes the specified code on the server
 
 *Syntax*
 
+```js
     let computeSummary = await restaflib.computeRun(store, session, src, macros);
+```
 
 The parameters are:
 
@@ -171,8 +172,8 @@ The parameters are:
 -   *src* - a string containing the source code to be executed
 
 -   *macros* - (optional) A javascript object that is sent to the
-    server as macros. For example, if this object is {lib: \'sasuser\',
-    data: \'mydata\'} the following macros are prepended to the source
+    server as macros. For example, if this object is {lib: 'sasuser',
+    data: 'mydata'} the following macros are prepended to the source
     code.
 
             %let lib=sasuser;
@@ -188,9 +189,10 @@ tables.
 
 *Syntax*
 
+```js
         let result = await restaflib.computeResults(store, computeSummary,
 type);
-
+```
 The parameters are:
 
 -   *store* - the restaf store
@@ -225,8 +227,10 @@ computeRun method.
 
 *Syntax*
 
+```js
     let result = await restaflib.computeFetchData(store, computeSummary,
     tablename, direction);
+```
 
 The parameters are:
 
@@ -256,6 +260,7 @@ The result from the computeFetchData has the following schema:
 
 ### **Example**
 
+```js
     async function example () {
         let computeSession = await computeSetup(store);
         /* prep input */
@@ -286,7 +291,7 @@ The result from the computeFetchData has the following schema:
         let data = await restaflib.computeFetchData(store,computeSummary, 'DTEMP1');
         console.log(data.columns);
         console.log(data.rows);
-        
+
         do {
         data = await restaflib.computeFetchData(store,computeSummary, 'DTEMP1', 'next');
         if (data !== null) {
@@ -297,9 +302,9 @@ The result from the computeFetchData has the following schema:
     // Delete session
         await store.apiCall(computeSession.links('delete'));
     }
-
-<br/>
-<br/>
+```
+<p>&nbsp;</p>
+<p>&nbsp;</p>
 
 ---
 
@@ -313,17 +318,21 @@ This method creates a CAS Session
 
 *Syntax*
 
+```js
     let {session} = await restaflib.casSetup(store);
+```
 
 
 ### **Run: casActionRun**
 
 This method runs the specified action.
 
-**Syntax**
+*Syntax*
 
+```js
 let actionResult = await restaflib.casActionRun(store, session,
 payload);
+```
 
 The arguments to this method are:
 
@@ -352,7 +361,7 @@ let {session} = await restaflib.casSetup (store);
 
   let p = {
 
-    action: \'builtins.echo\',
+    action: 'builtins.echo',
 
     data  : {
 
@@ -364,7 +373,7 @@ let {session} = await restaflib.casSetup (store);
 
   r = await restaflib.casActionRun(store, session, p);
 
-  await store.apiCall(session.links(\'delete\'));
+  await store.apiCall(session.links('delete'));
 
   return 'done';
 
@@ -383,20 +392,20 @@ This action requires information be passed in the header. Below is an
 example for uploading a cars.csv file to casuser.cars:
 
 ```js
-    let JSON\_Parameters = {
+    let JSON_Parameters = {
         casout: {
-          caslib: 'casuser' /\* a valid caslib \*/,
-          name  : 'cars' /\* name of output file on cas server \*/
+          caslib: 'casuser' /* a valid caslib */,
+          name  : 'cars' /* name of output file on cas server */
         },
 
         importOptions: {
-          fileType: 'csv' /\* type of the file being uploaded \*/
+          fileType: 'csv' /* type of the file being uploaded */
         }
       };
 
       let p = {
-        headers: { 'JSON-Parameters': JSON\_Parameters },
-        data   : readFile(filename, fileType),  /\* read file from a local csv file \*/
+        headers: { 'JSON-Parameters': JSON_Parameters },
+        data   : readFile(filename, fileType),  /* read file from a local csv file */
         action : 'table.upload'
       };
 
@@ -406,8 +415,9 @@ example for uploading a cars.csv file to casuser.cars:
 
 A simpler way is to use the casUpload method, described in the next
 section.
-<br/>
-<br/>
+
+<p>&nbsp;</p>
+<p>&nbsp;</p>
 
 ---
 
@@ -424,14 +434,18 @@ This method creates a CAS Session.
 
 *Syntax*
 
+```js
     let {session} = await restaflib.casSetup(store);
+```
 
 ### **Run: casUpload**
 
 *Syntax*
 
+```js
     let r = await restaflib.casUpload(store, session, filePath, output,
     save, altSrc);
+```
 
 The parameters are:
 
@@ -464,8 +478,8 @@ for more details.
 
      };
 ```
-<br/>
-<br/>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
 
 ---
 
@@ -484,7 +498,9 @@ caslRun method to run the CASL scripts on the server.
 
 *Syntax*
 
+```js
     let result = restaflib.caslRun(store, session, casl, args)
+```
 
 The arguments to this function are:
 
@@ -506,7 +522,7 @@ your catch block. The key elements of the response are:
 
 -   *result.disposition* - the standard CAS disposition object
 
--   *result.results* - the object passed to the send\_response
+-   *result.results* - the object passed to the send_response
     function in the CASL program
 
  
@@ -538,8 +554,8 @@ your catch block. The key elements of the response are:
       await store.apiCall(session.links('delete'));
      }
 ```
-<br/>
-<br/>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
 
 ---
 
@@ -557,7 +573,9 @@ This method sets up the necessary information to score with MAS.
 
 *Syntax*
 
+```js
         let masControl = await restaflib.masSetup(store, models);
+```
 
 The arguments to this method are:
 
@@ -571,7 +589,9 @@ Use this method to get information on the input to the scoring model.
 
 *Syntax*
 
+```js
     let input = masDescribe(masControl, modelName, step);
+```
 
 
 The parameters to this method are:
@@ -590,8 +610,10 @@ This is the method you will call to score each scenario
 
 *Syntax*
 
+```js
     let result = await restaflib.masRun(store, masControl,
     modelName,scenario, step);
+```
 
 The parameters to this method are:
 
@@ -637,15 +659,14 @@ A sample result is:
   _leaf_id_                 : 2 }
 
 ```
-<br/>
-<br/>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
 
 ---
 
 ## Score with CAS
----
 
- 
+---
 
 Models can be published to different destinations. MAS is one of the
 destinations. The CAS server is also a valid destination.
@@ -655,10 +676,11 @@ destination.
 
 ### **Run: caslScore**
 
-
 *Syntax*
 
+```js
     let r = await restaflib.caslScore(store, session, scenario);
+```
 
 The three arguments to this method are:
 
@@ -678,6 +700,7 @@ The payload (see example below) has the following data:
 
 ### **Example**
 ```js
+
  	async function example() {
         let {session} = await restaflib.casSetup(store);
 
@@ -708,8 +731,9 @@ The result is a Javascript object with the data returned from scoring. In the ex
 
 
 ```
-<br/>
-<br/>
+
+<p>&nbsp;</p>
+<p>&nbsp;</p>
 
 ---
 
@@ -736,7 +760,9 @@ model.*
 
 *Syntax*
 
+```js
     let r = await restaflib.caslScore(store, session, scenario);
+```
 
 The three arguments to this method are:
 
@@ -778,8 +804,8 @@ async function example() {
 };
 
 ```
-<br/>
-<br/>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
 
 ---
 
@@ -807,7 +833,9 @@ store.
 
 *Syntax*
 
+```js
     let {reports} = await store.addServices('reports');
+```
 
 ### **Run: getReportUri**
 
@@ -815,23 +843,26 @@ This method returns the URI for the selected report.
 
 *Syntax*
 
+```js
      let reportList = restaflib.getReportUri(store, name-of-your-report);
+```
 
 returns an array of the form [name-of-your-report,
 uri-for-that-report]
 
 ### **Example**
 
-Here is a sample code to set the properties for a sas-report tag with an id of report0
+Here is a sample code to set the properties for a sas-report tag with the uri  of the report.
 
 ```js
     objectElement =  document.getElementById('report0');
+
     objectElement.authenticationType ="credentials";
-    objectElement.url           = host;/* the url for the Viya server*/
-    objectElement.reportUri     = reportsList[0].uri;
+    objectElement.url                = host;/* the url for the Viya server*/
+    objectElement.reportUri          = reportsList[0].uri;
 ```
-<br/>
-<br/>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
 
 ---
 
@@ -879,8 +910,8 @@ async function listReports(store) {
 
 };
 ```
-<br/>
-<br/>
+<p>&nbsp;</p>
+<p>&nbsp;</p>
 
 ---
 
@@ -895,8 +926,9 @@ available as open source at
 [https://github.com/sassoftware](https://github.com/sassoftware)
 
 Please feel free to clone these and modify them as you see fit.
-<br/>
-<br/>
+
+<p>&nbsp;</p>
+<p>&nbsp;</p>
 
 ---
 
@@ -911,7 +943,7 @@ purposes:
     [https://github.com/sassoftware/restaf-uidemos/tree/master/public](https://github.com/sassoftware/restaf-uidemos/tree/master/public)
 
 2. nodejs demos -
-    [https://github.com/sassoftware/restaf/tree/2.0.0/packages/examples/testFunctions](https://github.com/sassoftware/restaf/tree/2.0.0/packages/examples/testFunctions)
+    [https://github.com/sassoftware/restaf/tree/2.0.0/packages/examples/testFunctions](https://github.com/sassoftware/restaf/tree/2.0.0/packages/ s/testFunctions)
 
 3. AWS serverless function -
     [https://github.com/sassoftware/restaf/tree/2.0.0/packages/serverless-score/src](https://github.com/sassoftware/restaf/tree/2.0.0/packages/serverless-score/src)
