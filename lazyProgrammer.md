@@ -3,12 +3,12 @@
 Philipp Lenssen writes in an article titled 
 [Why Good Programmers Are Lazy and Dumb](http://blogoscoped.com/archive/2005-08-24-n14.html)
 
-**Lazy**, because only lazy programmers will want to write the kind of
+*Lazy because only lazy programmers will want to write the kind of
 tools that might replace them in the end. Lazy, because only a lazy
 programmer will avoid writing monotonous, repetitive code -- thus
 avoiding redundancy, the enemy of software maintenance and flexible
 refactoring. Mostly, the tools and processes that come out of this
-endeavor fired by laziness will speed up the production. This makes a lazy programmer a smart and efficient programmer.
+endeavor fired by laziness will speed up the production. This makes a lazy programmer a smart and efficient programmer.*
 
 **From a SAS Viya Application developer's perspective**
 
@@ -29,8 +29,7 @@ REST APIs when those are all similar, but for the payload? How many
 times does one to have to write code to "reduce" the JSON response to be
 useful in presentations?  
 
-You too can become a **smart lazy programmer** by using the tools discussed in this article. Spend less time writing code that writes itself, spend more time solving the real business problems and then spend more time enjoying the "lazy hazy days of summer".
-
+You too can become a **smart lazy programmer** by using the techniques discussed in this article. Spend less time writing code that writes itself, spend more time solving real business problems and use the extra time for things you always wanted to do.
 
 ## Tools for lazy programmer
 
@@ -65,10 +64,9 @@ Include the following two script tags.
 
 <script src="https://unpkg.com/@sassoftware/restaflib/dist/restaflib.min.js"></script>
 ```
-
 Two globals restaf and restaflib will be available for use in your
 script tags.
-&nbsp;
+
 
 ### Node.js application
 
@@ -98,13 +96,12 @@ Please refer to the [authentication page of the restaf
 repository](https://github.com/sassoftware/restaf/wiki/authentication)
 for details on how the logon method works.
 
-
 ## Contents
 
 For fast access to specific sections use these links
 
 - [SAS Programs](#run-traditional-sas-programs-on-server)
-- [Run Cas Actions](#run-cas-action)
+- [Run Cas Action](#run-cas-action)
 - [Upload Data to CAS](#upload-data-to-cas)
 - [Run CASL Script on Server](#run-casl-script-on-server)
 - [Score with MAS](#score-with-mas)
@@ -730,7 +727,6 @@ The result is a Javascript object with the data returned from scoring. In the ex
 ```
 
 <p>&nbsp;</p>
-<p>&nbsp;</p>
 
 ---
 
@@ -799,9 +795,8 @@ async function example() {
 	r = await caslScore(store, session, scenario);
 	return r;
 };
-
 ```
-<p>&nbsp;</p>
+
 <p>&nbsp;</p>
 
 ---
@@ -858,7 +853,7 @@ Here is a sample code to set the properties for a sas-report tag with the uri  o
     objectElement.url                = host;/* the url for the Viya server*/
     objectElement.reportUri          = reportsList[0].uri;
 ```
-<p>&nbsp;</p>
+
 <p>&nbsp;</p>
 
 ---
@@ -899,15 +894,13 @@ async function listReports(store) {
 
   console.log(JSON.stringify(result.itemsList(), null,4));
 
-
-
   }
 
   return 'done';
 
 };
 ```
-<p>&nbsp;</p>
+
 <p>&nbsp;</p>
 
 ---
@@ -925,7 +918,7 @@ available as open source at
 Please feel free to clone these and modify them as you see fit.
 
 <p>&nbsp;</p>
-<p>&nbsp;</p>
+
 
 ---
 
