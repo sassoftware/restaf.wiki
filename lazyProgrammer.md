@@ -1,7 +1,6 @@
 # Lazy Programmer's Guide to Developing SAS Viya Applications
-<p>&nbsp;</p>
-Philipp Lenssen writes in an article titled 
-[Why Good Programmers Are Lazy and Dumb](http://blogoscoped.com/archive/2005-08-24-n14.html)
+
+Philipp Lenssen writes in an [article](http://blogoscoped.com/archive/2005-08-24-n14.html) titled "Why Good Programmers Are Lazy and Dumb"
 
 *Lazy because only lazy programmers will want to write the kind of
 tools that might replace them in the end. Lazy, because only a lazy
