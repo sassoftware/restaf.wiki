@@ -28,7 +28,7 @@ REST APIs when those are all similar, but for the payload? How many
 times does one to have to write code to "reduce" the JSON response to be
 useful in presentations?  
 
-You too can become a **smart lazy programmer** by using the techniques discussed in this article. Spend less time writing code that writes itself, spend more time solving real business problems and use the extra time for things you always wanted to do.
+You too can become a **smart lazy programmer** by using the techniques discussed in this article. Spend less time writing code that writes itself, spend more time solving real business problems and use the extra time doing things you always wanted to do.
 
 ## Tools for lazy programmer
 

@@ -6,11 +6,13 @@
    - [Authentication][authenticationnotes]
    - [Current document][maindoc]
    - [Useful configuration tips][usefultips]
+   - [Tips for React Applications][reacttips]
    - [Lazy Programmer's Guide to Developing SAS Viya Applications][lazy]
 * restaflib
 
    - [Introduction][restaflibIntroduction]
 
+ 
    - Examples:
        - Cas Server
            - [Executing a Cas Action][casActionRune]
@@ -91,5 +93,6 @@
 [getReportUri]: https://github.com/sassoftware/restaf/wiki/getReportUri
 
 [usefultips]: https://github.com/sassoftware/restaf/wiki/usefulTips
+[reacttips]: https://github.com/sassoftware/restaf/wiki/reactTips
 [vaddc]: https://github.com/sassoftware/restaf/wiki/vaddc
 [lazy]: https://github.com/sassoftware/restaf/wiki/lazyProgrammer
