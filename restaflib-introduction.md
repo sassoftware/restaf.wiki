@@ -105,7 +105,7 @@ Calls cas server and returns the results(async)
 | source | <code>string</code>| path to source data |
 | output | <code>string</code>| caslib.name |
 | save   | <code>boolean</code>| if true save data, default is false|
-| logonPayload | <code>object</code> | if not null, then use this logon to Viya |
+| altSrc | <code>string</code> | string(text or binary) with data to be uploaded    |
 <a name="module_casTableToJson"></a>
 
 ## casTableToJson ⇒ <code>object</code>
