@@ -10,6 +10,7 @@ You can set these thru SASEnvironment Manager if you have admin priveleges.
 
    2. **cookies**
         - **sameSite** Critical for browsers like Chrome. For VA-SDK you need to set this to **None**
+        - To set this use the SASEnvironmentManager->Configurations->Definitons->sas.commons.web.security.cookies
 
    3. **CSRF**
         - **allowed URI** A sample is shown below. Use your expertise in regex to specify the allowed uris.
