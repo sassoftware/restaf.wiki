@@ -5,21 +5,59 @@ It can be run in interactive mode or non-interactive(batch) mode.
 The user of this app must have admin rights.
 
 ---
+
+## **Quick start**
+
 ---
 
-## Install
-
----
+Do the following in any shell:
 
 ```sh
-npm install -g @sassoftware/registerclient
+
+npx @sassoftware/registerclient --host=Url-to-viya-server
+
+ex:
+npx @sassoftware/registerclient --host=http://viya.unx.brilliant.sas.com
+
 ```
 
----
+On prompt (>) enter
 
-This installs the cli as a global command
+```sh
+logon
 
-## Configuration
+```
+
+Then respond to request for userid and password.
+
+Once you are logged on issue "help" command to see what is possible.
+
+### **Web Applications**
+
+Recommend that you use authorization_code flow for web applications. This will allow your application to use VA-SDK.
+
+Here is an example;
+
+```cmd
+
+add viyademo -t authorization_code -s secret -r http://localhost:8080/viyademo,http://localhost:8080/viyaapp,https://localhost/viyademo,https://localhost/viyaapp
+
+```
+
+### **Non-web applications**
+
+Create password flow clientids
+
+Here is an example:
+
+```cmd
+
+add mycli -t password -s myclisecret
+
+
+```
+
+## **Advanced Usage**
 
 ---
 
@@ -137,4 +175,19 @@ This can be changed with the config command
 
 ```sh
 config <path to your config file>
+
 ```
+
+## **Install**
+
+---
+
+This is only required if you want the cli to be installed in your local machine. Under normal circumstances this might not be necessary.
+
+```sh
+npm install -g @sassoftware/registerclient
+```
+
+---
+
+This installs the cli as a global command

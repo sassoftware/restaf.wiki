@@ -1,8 +1,10 @@
 # Useful configuration tips
 
-## sas.commons.web.security
+> You have to be an administrator to accomplish these steps
 
-You can set these thru SASEnvironment Manager if you have admin priveleges.
+## **sas.commons.web.security**
+
+You can set these thru SASEnvironment Manager(defintions->sas.logon.callback). All of these can be found together by going to SASEnvironmentManager->Configuration->Definitions and filtering on security.
 
    1. **CORS**
         - **allowCredentials** Set this to true
@@ -22,23 +24,67 @@ You can set these thru SASEnvironment Manager if you have admin priveleges.
 
 ```
 
-## Logon allowed uris
+---
+
+## Application specific configurations
+
+---
+
+## **Logon callback uris**
+
+This is useful if you want your custom apps to behave like our standard VA applications on timeout.
 
 The comma-delimited list of URIs that users can be redirected to after signing in following a time-out or logoff. SAS application URIs and registered client redirect URIs are automatically included in the list.
 
 Use SAS Environment Manager to set this in SAS Logon Manager configuration. An example is
 
-<http://localhost:8080/viyaapp>
+<http://localhost:8080/viyaapp,https://localhost/viyaapp>
 
-### A note for @sassoftware/restaf-server users
+## **Setting up clientid for your custom applications**
 
-In your Logoff handler have a code that looks as follows:
 
-```js
-  function logout() {
-           let url = `${window.location.protocol}//${window.location.host}/${LOGONPAYLOAD.appName}/logout`;
-           window.location.replace(url);
-       }
+> You can run this as part of your setup scripts. See <https://github.com/sassoftware/restaf/wiki/Managing-clientids>
+
+Do the following in any shell:
+
+```sh
+
+npx @sassoftware/registerclient --host=Url-to-viya-server
+
 ```
 
-This will invoke the logout route in restaf-server.
+On prompt (>) enter
+
+```sh
+logon
+
+```
+
+Then respond to request for userid and password.
+
+Once you are logged on issue "help" command to see what is possible.
+
+### Web Applications
+
+Recommend that you use authorization_code flow for web applications. This will allow your application to use VA-SDK.
+
+Here is an example;
+
+```cmd
+
+add viyademo -t authorization_code -s secret -r http://localhost:8080/viyademo,http://localhost:8080/viyaapp,https://localhost/viyademo,https://localhost/viyaapp
+
+```
+
+### Non-web applications
+
+Create password flow clientids
+
+Here is an example:
+
+```cmd
+
+add mycli -t password -s myclisecret
+
+
+```
