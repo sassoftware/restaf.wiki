@@ -28,7 +28,7 @@ You can set these thru SASEnvironment Manager(defintions->sas.logon.callback). A
 
 ---
 
-## ** Managing SAS Viya Session Timeouts
+## **Managing SAS Viya Session Timeouts**
 
 ---
 
