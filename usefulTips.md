@@ -28,6 +28,20 @@ You can set these thru SASEnvironment Manager(defintions->sas.logon.callback). A
 
 ---
 
+## ** Managing SAS Viya Session Timeouts
+
+---
+
+SAS Viya sessions will timeout after a set period of inactivity. In some situations one might want to set this timeout to specific values.
+
+1. Follow the instructions at this [link](https://go.documentation.sas.com/?cdcId=calcdc&cdcVersion=3.5&docsetId=calconfig&docsetTarget=n03000sasconfiguration0admin.htm&locale=en)
+
+2. Create a config for saslogon with a timeout much larger than what you set in Step 1.
+
+> Starting with Viya 3.5.1 the timeout has to be set differently. Timeout is expressed as 30m for 30 minutes, 12h for 12 hours etc...
+
+Users of restaf-server see the KEEPALIVE setting to keep the application authentication alive.
+
 ## Application specific configurations
 
 ---
