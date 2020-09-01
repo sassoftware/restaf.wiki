@@ -40,7 +40,10 @@ SAS Viya sessions will timeout after a set period of inactivity. In some situati
 
 > Starting with Viya 3.5.1 the timeout has to be set differently. Timeout is expressed as 30m for 30 minutes, 12h for 12 hours etc...
 
-Users of restaf-server see the KEEPALIVE setting to keep the application authentication alive.
+### Notes
+
+1. Users of restaf-server see the KEEPALIVE setting to keep the application authentication alive.
+2. It might also be useful to create authentication tokens with longer TTL. To do this increase the TTL setting when creating the clientid used to get the authentication token. See <https://github.com/sassoftware/restaf/wiki/Managing-clientids> for details.
 
 ## Application specific configurations
 
@@ -57,7 +60,6 @@ Use SAS Environment Manager to set this in SAS Logon Manager configuration. An e
 <http://localhost:8080/viyaapp,https://localhost/viyaapp>
 
 ## **Setting up clientid for your custom applications**
-
 
 > You can run this as part of your setup scripts. See <https://github.com/sassoftware/restaf/wiki/Managing-clientids>
 
