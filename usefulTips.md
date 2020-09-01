@@ -6,7 +6,7 @@
 
 > Setting these might require a restart of the servers. The SASEnviromentManager UI gives you hints on this.
 
-You can set these thru SASEnvironment Manager(defintions->sas.logon.callback). All of these can be found together by going to SASEnvironmentManager->Configuration->Definitions and filtering on security.
+You can set these thru SASEnvironment Manager. All of these can be found together by going to SASEnvironmentManager->Configuration->Definitions and filtering on security.
 
    1. **CORS**
         - **allowCredentials** Set this to true
