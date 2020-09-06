@@ -40,6 +40,51 @@ SAS Viya sessions will timeout after a set period of inactivity. In some situati
 
 > Starting with Viya 3.5.1 the timeout has to be set differently. Timeout is expressed as 30m for 30 minutes, 12h for 12 hours etc...
 
+### Cas Session timeouts
+
+If you use a single CAS session for long periods(as in a web application) you should increase the timeout for cas sessions also.
+To do this use setsesopts casl statement or the action to set the timeout value. The default value is 60 mins(the doc does not specify units but I am guessing it is in minutes)
+
+### The app server timeout
+
+It might also be necessary to keep your applications token alive. To achieve this your application must access the /SASLogon/ route during the session from your app server.
+
+As an example Below  restaf-server's keepAlive route looks as follows:
+
+```js
+async function keepAlive (req,h) {
+   let SASLogon = `${process.env.VIYA_SERVER}/SASLogon/`;
+   return h.response().redirect(SASLogon).code(302);
+}
+export default keepAlive;
+
+```
+
+In your application you need to exercise a route that looks something like the example above. Below is a restaf + react-based example where this route is exercised on every mouse click:
+
+```js
+<...snip>
+const handleUserClicks = () => {;
+     let payload = {
+          url: `${window.location.protocol}//${window.location.host}/${appOptions.logonPayload.appName}/keepAlive`,
+          method: 'GET',
+     };
+     store.request(payload);
+     };
+
+<snip...>
+return <div onClickCapture={handleUserClicks}>
+         {...childern}
+         </div>;
+
+```
+
+See this link for more useful information <https://reactjs.org/blog/2020/08/10/react-v17-rc.html>
+
+## Increasing the TTL for authentication tokens
+
+  See the section below on clientid
+
 ### Notes
 
 1. Users of restaf-server see the KEEPALIVE setting to keep the application authentication alive.
@@ -67,9 +112,11 @@ Do the following in any shell:
 
 ```sh
 
-npx @sassoftware/registerclient --host=Url-to-viya-server
+npx @sassoftware/registerclient --host=Url-to-viya-server --ttl=<ttl in days>
 
 ```
+
+The ttl option is only required if you want your tokens to have very long ttl. For more control see <https://github.com/sassoftware/restaf/wiki/Managing-clientids> for details. Tokens inherit their TTL from the associated clientid.
 
 On prompt (>) enter
 
