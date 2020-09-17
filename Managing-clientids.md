@@ -14,10 +14,10 @@ Do the following in any shell:
 
 ```sh
 
-npx @sassoftware/registerclient --host=Url-to-viya-server
+npx @sassoftware/registerclient --host=Url-to-viya-server --ttl=ttl_in-days
 
 ex:
-npx @sassoftware/registerclient --host=http://viya.unx.brilliant.sas.com
+npx @sassoftware/registerclient --host=http://viya.unx.brilliant.sas.com --ttl=1
 
 ```
 
