@@ -152,7 +152,7 @@ There are two sets of props your application will receive when selected from the
     - store -- restaf store object
     - host  -- your current SAS Viya url
     - appName -- the name of your application
-    - appEnv -- this information is set in appenv.js in your root directory. More on this later in this document
+    - appOptions -- this information is set in appenv.js in your root directory and the logonpayload. {appEnv: <info from appenv,.js>, loonPayload: < viya-server related information>} More on this later in this document
 
 These are accessed as usual:
 
