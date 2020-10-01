@@ -8,6 +8,7 @@
    - [Useful configuration tips][usefultips]
    - [Tips for React Applications][reacttips]
    - [Lazy Programmer's Guide to Developing SAS Viya Applications][lazy]
+        - [Quick Start Tool for Building SAS Viya Applications][quickStart]
 * restaflib
 
    - [Introduction][restaflibIntroduction]
@@ -96,3 +97,4 @@
 [reacttips]: https://github.com/sassoftware/restaf/wiki/reactTips
 [vaddc]: https://github.com/sassoftware/restaf/wiki/vaddc
 [lazy]: https://github.com/sassoftware/restaf/wiki/lazyProgrammer
+[quickStart]: https://github.com/sassoftware/restaf/wiki/quickStart
