@@ -1,5 +1,4 @@
-## Quick Start tool for Building SAS Viya Applications
-
+# Quick Start tool for Building SAS Viya Applications
 
 ---
 
@@ -7,7 +6,15 @@
 
 ---
 
-This Quick Start tool allows you to build new applications with minimal setup. Once you have setup your local development enviroment you can add new SAS Viya applications by adding react components. The key library for developing SAS Viya Applications is [restaf](https://github.com/sassoftware/restaf).
+This Quick Start tool allows you to build new SAS Viya applications with minimal setup. Once you have setup your local development enviroment you can add new applications. The following key libraries are installed by default:
+
+1. [restaf and restaflib to make REST API calls to Viya](https://github.com/sassoftware/restaf)
+
+2. [restaf-server for the application server](https://github.com/sassoftware/restaf-server)
+
+3. [Material-ui for react components](https://material-ui.com)
+
+You can replace and/or add other react component libraries.
 
 ---
 
@@ -28,7 +35,7 @@ Setup the development environment as follows:
 npx @sassoftware/create-react-restaf-viya-app [directoryName] --webapp <you application name>  --use viya-app
 
 Ex:
-npx @sassoftware/create-react-resaf-viya-app myapp --webapp viyademo --use viya-app 
+npx @sassoftware/create-react-resaf-viya-app myapp --webapp viyademo --use viya-app
 
 ```
 
@@ -38,21 +45,21 @@ This will create a sub-directory called myapp and install a started application 
 
 The required configurations are explained at this [link](https://github.com/sassoftware/restaf/wiki/usefulTips).
 
-The default clientId information that you will use are
+The default clientId information are:
 
 - Oauth flow: authorization_code
 - clientid: alldemos
 - secret: secret
-- redirect_uri: http://localhost:5000/your-webapp-name
+- redirect_uri: <http://localhost:5000/your-webapp-name>
 
 Once the server setup is completed, complete the setup of your development environment:
-
 
 1. Set an environment variable as follows
 
 ```sh
-set VIYA_SERVER=<your viya server: ex: http://myviyaserver.com>
+set VIYA_SERVER=<your viya server: ex: <http://myviyaserver.com>
 ```
+
 Alternatively you can edit the .env file and add this information to it.
 
 The last step is to build the default application.
@@ -60,6 +67,8 @@ The last step is to build the default application.
 ```sh
 yarn buildapp
 ```
+
+*The buildapp script does some necessary houskeeping before running the standard start script of create-react-app. So use buildapp to build the application.*
 
 ## **Go**
 
@@ -71,7 +80,7 @@ Enter the following commands
 yarn app
 ```
 
-At this point you should visit http://localhost:5000/your-webapp. If webapp value is viyademo then visit
+At this point you should visit <http://localhost:5000/your-webapp>. If webapp value is viyademo then visit
 
 ```text
 http://localhost:5000/viyademo
@@ -90,42 +99,51 @@ These are default applications that you can access from the hamburger menu in th
 
 These are good examples for learning how to use restaf to make REST API calls to SAS Viya. Feel free to remove or update all the default components.
 
-> The default applications use[material-ui](https://material-ui.com) react components. Feel free to use any react component library you like.
+> You are also free to replace the Header.js and Home.js to suit your needs. Both of these components receive the appMenu as a prop - this allows you to display the menu as you see fit.
 
 ---
-
 
 ## Adding your own applications
 
 ---
 
-It is a simple two step process.
+It is a simple process to get your application appearing in the application menu. This menu is acccessed via the hamburger menu in the application's banner. The default app takes care of all the routing and passing the correct props to your application's main component.
 
-1. Step 1: Develop your main app component in the viewers directory. You can use any react library. By default this project installs @material-ui. But you can use any component library.
+![Quick start](https://github.com/sassoftware/restaf/blob/2.0.0/images/viya-app.png)
 
-2. Step 2: Edit appMenus.js and add your application as a menu item. The format of a menu in the array in appMenus.js is as follows:
+---
+
+### Step 1
+
+---
+
+ Edit appMenus.js and add your application as a menu item. Your application will be displayed in the order it appears in the menu. The format of a menu item is:  
 
 Let us assume that your new component is called Mydemo.js
 
 ```atom
 {
     component: 'MyDemo',
+    text: "this text will appear in the menu',
+    hide: false,  /* if not specified it defaults to false */
     props    : {
-        text: 'My cool app',
-        ... additional props as needed
+        text: 'Total of two numbers',
+        n1: 10,
+        b2: 20
     },
 }
 ```
 
-The component name must match the name of the component you created in step 1.
+The component name must match the name of the component you will create in Step 2.
+The props are specific to your component. Typically these are configuration information to make your application work correctly.
 
 The text will appear as the selection in the menu displayed by Home.js
 
-The props will be available in your component - see below on how you can access these.
+At times you want to hide an application from users while you are working on it. Set hide to true in the menu. It defaults to false if not specified.
 
-### `Group 1 Props`
+There are two sets of props your application will receive when selected from the menu.
 
-Each application defined in this step will receive the following props
+`Group 1 Props`
 
 1. All the prop that were passed to App.js in your index.js
 
@@ -134,8 +152,15 @@ Each application defined in this step will receive the following props
     - store -- restaf store object
     - host  -- your current SAS Viya url
     - appName -- the name of your application
+    - appEnv -- this information is set in appenv.js in your root directory. More on this later in this document
 
-### `Group 2 props`
+These are accessed as usual:
+
+```js
+ let {store, host, appName,appEnv} = props;
+ ```
+
+`Group 2 props`
 
 The props provided in the menu defintion are available thru history as follows:
 
@@ -149,61 +174,71 @@ let appProps = location.state;
 
 appProps now has the props specified in the appMenu.js for this component
 
-As an example the props for the "Browse Folders" menu item is defined in App.js as shown below
+As an example the props for the "ComputeService" application item is defined in App.js as shown below
 
-```atom
-let m = {
-    component: 'ViewList',
+```js
+{
+    component: 'ComputeService',
     props: {
-        text: 'Browse Folders',
-        service: 'folders',
+        text: 'Import and Run SAS Program',
         initialTab: 0,
         tabs: [
-            { label: 'Summary', component: 'SummaryViewer' },
-            { label: 'Viewer', component: 'DefaultViewer' },
-        ],
+                { label: 'ODS', component: 'ODS' },
+                { label: 'Log', component: 'LogList' },
+            ],
     },
 },
 ```
 
-When you run the application your menu will appear on the home page. Selecting it will display your application. 
+When you run the application your menu will appear on the home page. Selecting it will display your application.
 
-> Note: Everytime you change appMenus.js or add a new viewer you must restart the app with the commands below. But normal editing of existing application will do a hot replacement of the app.
+---
 
-> To hide an application add this to your menu item (hide: true)
+### Step 2
 
-> Recommendation: Clone one of the default examples and modify the code to suit your needs.
+---
 
-
-During development you should use the following command to have Hot Module Replacement enabled
-
-```js
-yarn dev
-```
-
-To create production build issue the command
+Develop your main app component in the viewers directory. You can use any react library. By default this project installs @material-ui.
 
 ```js
-yarn buildapp
+import React from 'react';
+import { useLocation } from 'react-router-dom';
+
+function MyApp(props) {
+    let {n1,n2,label} = useLocation().state;  
+
+    let total = n1 + n2;
+    return <div>
+     <h1> {label} <h1>
+     <p> {total} </p>
+     </div>;
+}
+default export MyApp;
 ```
 
-You can also run the application in docker(but first run yarn buildapp)
+`Notes
+
+1. Everytime you change appMenus.js or add a new viewer you must restart the app with the commands below. But normal editing of existing application will do a hot replacement of the app.
+
+2. Recommendation: Clone one of the default examples and modify the code to suit your needs.
+
+3. During development you should use the following command to have Hot Module Replacement enabled
+
+> yarn dev
+
+4.To create production build issue the command
+
+> yarn buildapp
+
+5.You can also run the application in docker(but first run yarn buildapp)
 
 Run this command to create an image
 
-```sh
-yarn dkrbuild
-```
+> yarn dkrbuild
 
 Run this command to run the application
 
-```sh
-yarn dkrrun
-
-
-```
-
----
+> yarn dkrrun
 
 ## **Conclusion**
 
@@ -222,23 +257,19 @@ Step 1: Issue this command in a shell on your local machine
 
 ```sh
 npx @sassoftware/registerclient --host=your-viya-server-url
+```
 
 Example:
 
-npx @sassoftware/registerclient --host=http://mytestserver.fbi.sashq-d.openstack.sas.com
-```
+npx @sassoftware/registerclient --host=<http://mytestserver.com>
 
 Step 2: You will get a prompt on your shell. Enter "logon" as a command. You will be promoted for your userid and password
 
-Step 3: After successful logon enter the following
+Step 3: After successful logon enter the following(replace viyademo with the value of webapp)
 
-```sh
-add viyademo -t authorization_code -s secret -r http://localhost:8080/viyademo,https://localhost/viyademo
-
-```
+> add alldemos -t authorization_code -s secret -r <http://localhost:8080/viyademo,https://localhost/viyademo>
 
 Step 4: Enter help to explore other features or enter exit to get out of the application
-
 
 ---
 
@@ -259,8 +290,6 @@ This will build the deployable version in the ./build directory and copy  it to 
 ### `yarn app`
 
 This will run the deployable version you created with yarn build
-
-
 
 ## Standard create-react-app Scripts
 
