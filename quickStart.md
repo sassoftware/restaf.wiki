@@ -28,7 +28,7 @@ Setup the development environment as follows:
 npx @sassoftware/create-react-restaf-viya-app [directoryName] --webapp <you application name>  --use viya-app
 
 Ex:
-npx @sassoftware/create-react-resaf-viya-app myapp --webapp sales --use viya-app 
+npx @sassoftware/create-react-resaf-viya-app myapp --webapp viyademo --use viya-app 
 
 ```
 
@@ -43,7 +43,7 @@ The default clientId information that you will use are
 - Oauth flow: authorization_code
 - clientid: alldemos
 - secret: secret
-- redirect_uri: htttp://localhost:5000/your-webapp-name
+- redirect_uri: http://localhost:5000/your-webapp-name
 
 Once the server setup is completed, complete the setup of your development environment:
 
@@ -71,10 +71,10 @@ Enter the following commands
 yarn app
 ```
 
-At this point you should visit http://localhost:5000/your-webapp. If webapp value is sales then visit
+At this point you should visit http://localhost:5000/your-webapp. If webapp value is viyademo then visit
 
 ```text
-http://localhost:5000/sales
+http://localhost:5000/viyademo
 
 ```
 
@@ -88,7 +88,7 @@ These are default applications that you can access from the hamburger menu in th
 
 3. View the props these applications (and the new ones you will write) will have access to.
 
-These are good examples for learning how to use restaf to make REST API calls to SAS Viya
+These are good examples for learning how to use restaf to make REST API calls to SAS Viya. Feel free to remove or update all the default components.
 
 > The default applications use[material-ui](https://material-ui.com) react components. Feel free to use any react component library you like.
 

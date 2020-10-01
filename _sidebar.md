@@ -8,11 +8,11 @@
    - [Useful configuration tips][usefultips]
    - [Tips for React Applications][reacttips]
    - [Lazy Programmer's Guide to Developing SAS Viya Applications][lazy]
-        - [Quick Start Tool for Building SAS Viya Applications][quickStart]
+   - [Quick Start Tool for Building SAS Viya Applications][quickStart]
 * restaflib
 
    - [Introduction][restaflibIntroduction]
-
+ 
  
    - Examples:
        - Cas Server
