@@ -152,12 +152,20 @@ There are two sets of props your application will receive when selected from the
     - store -- restaf store object
     - host  -- your current SAS Viya url
     - appName -- the name of your application
-    - appOptions -- this information is set in appenv.js in your root directory and the logonpayload. {appEnv: <info from appenv,.js>, loonPayload: < viya-server related information>} More on this later in this document
+    - appOptions -- this information is set in appenv.js in your root directory and the logonpayload. {appEnv: <info from appenv,.js>, logonPayload: < viya-server related information>} More on this later in this document
+
+The content of appOptions is:
+
+```json
+{
+    appEnv:  < the object returned from appenv.js in the root directory. Used for passing application configuration information>
+    logonPayoad: < This has information related to logging on to Viya - used for implicit flow authentication >
+}
 
 These are accessed as usual:
 
 ```js
- let {store, host, appName,appEnv} = props;
+ let {store, host, appName,appOptions} = props;
  ```
 
 `Group 2 props`
