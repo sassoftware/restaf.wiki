@@ -48,7 +48,7 @@ The required configurations are explained at this [link](https://github.com/sass
 The default clientId information are:
 
 - Oauth flow: authorization_code
-- clientid: alldemos
+- clientid: <same as the webapp option to the cli>
 - secret: secret
 - redirect_uri: <http://localhost:5000/your-webapp-name>
 
@@ -124,10 +124,9 @@ Let us assume that your new component is called Mydemo.js
 ```atom
 {
     component: 'MyDemo',
-    text: "this text will appear in the menu',
     hide: false,  /* if not specified it defaults to false */
     props    : {
-        text: 'Total of two numbers',
+        text: 'Total of two numbers',/* text used in the application menu */
         n1: 10,
         b2: 20
     },
@@ -150,7 +149,7 @@ There are two sets of props your application will receive when selected from the
 2. This list is enhanced with the following:
 
     - store -- restaf store object
-    - host  -- your current SAS Viya url
+    - host  -- your current SAS Viya url -- useful if you are using Viya VA SDK
     - appName -- the name of your application
     - appOptions -- this information is set in appenv.js in your root directory and the logonpayload. {appEnv: <info from appenv,.js>, logonPayload: < viya-server related information>} More on this later in this document
 
