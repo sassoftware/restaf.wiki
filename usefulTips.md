@@ -38,7 +38,7 @@ SAS Viya sessions will timeout after a set period of inactivity. In some situati
 
 2. Create a config for saslogon with a timeout much larger than what you set in Step 1.
 
-> Starting with Viya 3.5.1 the timeout has to be set differently. Timeout is expressed as 30m for 30 minutes, 12h for 12 hours etc...
+> Timeout is set in seconds. Set individual services and not the global - not really sure why.
 
 ### Cas Session timeouts
 
