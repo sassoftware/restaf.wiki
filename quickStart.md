@@ -6,7 +6,13 @@
 
 ---
 
-This Quick Start tool allows you to build new SAS Viya applications with minimal setup. Once you have setup your local development enviroment you can add new applications. The following key libraries are installed by default:
+This Quick Start tool allows you to build new SAS Viya applications with minimal setup. Once you have setup your local development enviroment you can add new applications as shown in the diagram below:
+
+<img src="./quickstart.png" />
+
+Please see the details below.
+
+The following key libraries are installed by default:
 
 1. [restaf and restaflib to make REST API calls to Viya](https://github.com/sassoftware/restaf)
 
@@ -32,14 +38,14 @@ Setup the development environment as follows:
 
 ```sh
 
-npx @sassoftware/create-react-restaf-viya-app [directoryName] --webapp <you application name>  --use viya-app
+npx @sassoftware/create-react-restaf-viya-app [directoryName] --webapp <you application name>  quickstart
 
 Ex:
-npx @sassoftware/create-react-resaf-viya-app myapp --webapp viyademo --use viya-app
+npx @sassoftware/create-react-resaf-viya-app myapp quickstart --webapp viyademo
 
 ```
 
-This will create a sub-directory called myapp and install a started application that is ready for execution once you complete the VIYA_SERVER related configurations.
+This will create a sub-directory called myapp and install a starter application that is ready for execution once you complete the VIYA_SERVER related configurations.
 
 ## **Set**
 
@@ -48,7 +54,7 @@ The required configurations are explained at this [link](https://github.com/sass
 The default clientId information are:
 
 - Oauth flow: authorization_code
-- clientid: <same as the webapp option to the cli>
+- clientid: same as the webapp option to the cli
 - secret: secret
 - redirect_uri: <http://localhost:5000/your-webapp-name>
 
@@ -68,7 +74,7 @@ The last step is to build the default application.
 yarn buildapp
 ```
 
-*The buildapp script does some necessary houskeeping before running the standard start script of create-react-app. So use buildapp to build the application.*
+> The buildapp script does some necessary housekeeping before running the standard start script of create-react-app. So use buildapp to build the application
 
 ## **Go**
 
@@ -163,7 +169,6 @@ The content of appOptions is:
 
 These are accessed as usual:
 
-```js
  let {store, host, appName,appOptions} = props;
  ```
 
@@ -181,7 +186,7 @@ let appProps = location.state;
 
 appProps now has the props specified in the appMenu.js for this component
 
-As an example the props for the "ComputeService" application item is defined in App.js as shown below
+As an example the props for the "ComputeService" application item is defined in appMenu.js as shown below
 
 ```js
 {
@@ -197,7 +202,18 @@ As an example the props for the "ComputeService" application item is defined in 
 },
 ```
 
-When you run the application your menu will appear on the home page. Selecting it will display your application.
+The value of appProps for this example is:
+
+```js
+let appProps = {
+        text: 'Import and Run SAS Program',
+        initialTab: 0,
+        tabs: [
+                { label: 'ODS', component: 'ODS' },
+                { label: 'Log', component: 'LogList' },
+            ],
+};
+```
 
 ---
 
@@ -211,7 +227,7 @@ Develop your main app component in the viewers directory. You can use any react 
 import React from 'react';
 import { useLocation } from 'react-router-dom';
 
-function MyApp(props) {
+function MyDemo(props) {
     let {n1,n2,label} = useLocation().state;  
 
     let total = n1 + n2;
@@ -247,11 +263,41 @@ Run this command to run the application
 
 > yarn dkrrun
 
-## **Conclusion**
+---
 
-That is all there is to adding new components.
+## Project Organization
 
 ---
+
+The src directory has 3 key sbu directories
+
+1. viewers -- this directory has the main entry of the applications selectable in the menu
+
+2. helpers  -- this directory is designed to hold react components used by the viewers
+
+3. lib      -- this directory is for code that is not UI related: Example: code to access Viya, data manipulations etc...
+
+yarn dev and yarn buildapp will scan the viewers and helpers directory and create the indexx.js in each of these directories.
+For every entry in viewers directory the application will create a route that can be referenced in the appMenu.js
+
+## **Conclusion**
+
+That is all there is to adding new application - no wiring of routes, servers, code for authentication etc...
+Use your extra free time doing other interesting stuff.
+
+---
+
+## Using your own templates
+
+---
+
+You can create a template that meets your corporate needs using the following steps.
+
+1. In a git repository create a project.
+
+2. In that project create one more branches. Each branch represents a template.
+
+3. Use the quickstart branch in <https://github.com/sassoftware/restaf> as a template
 
 ## Creating clientids
 
@@ -283,20 +329,6 @@ Step 4: Enter help to explore other features or enter exit to get out of the app
 ## Other information
 
 ---
-
-## Key scripts
-
-### `yarn dev`
-
-This will run the application in development mode with Hot Module Replacement enabled
-
-### `yarn build`
-
-This will build the deployable version in the ./build directory and copy  it to ./publish directory
-
-### `yarn app`
-
-This will run the deployable version you created with yarn build
 
 ## Standard create-react-app Scripts
 
@@ -345,24 +377,24 @@ To learn React, check out the [React documentation](https://reactjs.org/).
 
 ### Code Splitting
 
-This section has moved here: https://facebook.github.io/create-react-app/docs/code-splitting
+This section has moved here: <https://facebook.github.io/create-react-app/docs/code-splitting>
 
 ### Analyzing the Bundle Size
 
-This section has moved here: https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size
+This section has moved here: <https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size>
 
 ### Making a Progressive Web App
 
-This section has moved here: https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app
+This section has moved here: <https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app>
 
 ### Advanced Configuration
 
-This section has moved here: https://facebook.github.io/create-react-app/docs/advanced-configuration
+This section has moved here: <https://facebook.github.io/create-react-app/docs/advanced-configuration>
 
 ### Deployment
 
-This section has moved here: https://facebook.github.io/create-react-app/docs/deployment
+This section has moved here: <https://facebook.github.io/create-react-app/docs/deployment>
 
 ### `yarn build` fails to minify
 
-This section has moved here: https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify
+This section has moved here: <https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify>
