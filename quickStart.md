@@ -1,16 +1,16 @@
-# Quick Start tool for Building SAS Viya Applications
+# Quick Start Builder for SAS Viya Applications
 
----
 
-## Key Feature
-
----
 
 This Quick Start tool allows you to build new SAS Viya applications with minimal setup. Once you have setup your local development enviroment you can add new applications as shown in the diagram below:
 
 <img src="./quickstart.png" />
 
-Please see the details below.
+---
+
+## Supporting cast
+
+---
 
 The following key libraries are installed by default:
 
@@ -19,6 +19,8 @@ The following key libraries are installed by default:
 2. [restaf-server for the application server](https://github.com/sassoftware/restaf-server)
 
 3. [Material-ui for react components](https://material-ui.com)
+
+4. [create-react-app](https://create-react-app.dev/)
 
 You can replace and/or add other react component libraries.
 
