@@ -1,16 +1,16 @@
-# Quick Start Builder for SAS Viya Applications
+# Quick Start tool for Building SAS Viya Applications
 
+---
 
+## Key Feature
+
+---
 
 This Quick Start tool allows you to build new SAS Viya applications with minimal setup. Once you have setup your local development enviroment you can add new applications as shown in the diagram below:
 
-<img src="./quickstart.png" />
+![Quick start](https://github.com/sassoftware/restaf/blob/2.0.0/images/quickstart.png)
 
----
-
-## Supporting cast
-
----
+Please see the details below.
 
 The following key libraries are installed by default:
 
@@ -20,57 +20,55 @@ The following key libraries are installed by default:
 
 3. [Material-ui for react components](https://material-ui.com)
 
-4. [create-react-app](https://create-react-app.dev/)
-
 You can replace and/or add other react component libraries.
 
 ---
 
-## Getting started
+## Create the applicationn using create-react-app
 
 ---
 
-Do the 3 steps - **Ready, Set and Go** as described below
-
-## **Ready**
-
-Setup the development environment as follows:
-
-1. Issue this command
+Issue these command
 
 ```sh
+npx create-react-app <projectName>  --template @sassoftware/viya-app-quickstart
 
-npx @sassoftware/create-react-restaf-viya-app [directoryName] --webapp <you application name>  quickstart
 
-Ex:
-npx @sassoftware/create-react-resaf-viya-app myapp quickstart --webapp viyademo
+ex:
+npx create-react-app myapp  --template @sassoftware/viya-app-quickstart
 
 ```
 
-This will create a sub-directory called myapp and install a starter application that is ready for execution once you complete the VIYA_SERVER related configurations.
+---
 
-## **Set**
+## Configuration of SAS Viya
+
+---
 
 The required configurations are explained at this [link](https://github.com/sassoftware/restaf/wiki/usefulTips).
 
-The default clientId information are:
+The default clientId information is:
 
 - Oauth flow: authorization_code
-- clientid: same as the webapp option to the cli
+- clientid: viyaapp
 - secret: secret
-- redirect_uri: <http://localhost:5000/your-webapp-name>
+- redirect_uri: <http://localhost:5000/viyaapp>
 
-Once the server setup is completed, complete the setup of your development environment:
+---
 
-1. Set an environment variable as follows
+## Configuration of the application
 
-```sh
-set VIYA_SERVER=<your viya server: ex: <http://myviyaserver.com>
-```
+---
 
-Alternatively you can edit the .env file and add this information to it.
+Edit the .env file and set the following values:
 
-The last step is to build the default application.
+VIYA_SERVER=your viya server url: ex: <http://acme.viya.com>
+
+---
+
+## Build the application
+
+---
 
 ```sh
 yarn buildapp
@@ -78,24 +76,25 @@ yarn buildapp
 
 > The buildapp script does some necessary housekeeping before running the standard start script of create-react-app. So use buildapp to build the application
 
-## **Go**
+---
 
-Now you are ready to run the default application.
+## Run the application
 
-Enter the following commands
+---
+
+Issue this command
 
 ```sh
 yarn app
 ```
 
-At this point you should visit <http://localhost:5000/your-webapp>. If webapp value is viyademo then visit
+At this point you should visit <http://localhost:5000/viyaapp>.
 
-```text
-http://localhost:5000/viyademo
-
-```
+---
 
 ## Default Applications
+
+---
 
 These are default applications that you can access from the hamburger menu in the banner.
 
@@ -282,121 +281,26 @@ The src directory has 3 key sbu directories
 yarn dev and yarn buildapp will scan the viewers and helpers directory and create the indexx.js in each of these directories.
 For every entry in viewers directory the application will create a route that can be referenced in the appMenu.js
 
+---
+
+## Styles
+
+---
+
+Edit defaultStyles.json to set the styles to use with material-ui.
+
+
+---
+
+### TLS
+
+---
+
+Please see the .env file for notes on setting up tls.
+
+
 ## **Conclusion**
 
 That is all there is to adding new application - no wiring of routes, servers, code for authentication etc...
 Use your extra free time doing other interesting stuff.
 
----
-
-## Using your own templates
-
----
-
-You can create a template that meets your corporate needs using the following steps.
-
-1. In a git repository create a project.
-
-2. In that project create one more branches. Each branch represents a template.
-
-3. Use the quickstart branch in <https://github.com/sassoftware/restaf> as a template
-
-## Creating clientids
-
----
-
-Most folks create clientid's using shell scripts run on the Viya server or using POSTMAN scripts. Here is a even simpler way.
-You must have admin privledges. The example below uses the default values for this repo. Feel free to change it to suite your needs.
-
-Step 1: Issue this command in a shell on your local machine
-
-```sh
-npx @sassoftware/registerclient --host=your-viya-server-url
-```
-
-Example:
-
-npx @sassoftware/registerclient --host=<http://mytestserver.com>
-
-Step 2: You will get a prompt on your shell. Enter "logon" as a command. You will be promoted for your userid and password
-
-Step 3: After successful logon enter the following(replace viyademo with the value of webapp)
-
-> add alldemos -t authorization_code -s secret -r <http://localhost:8080/viyademo,https://localhost/viyademo>
-
-Step 4: Enter help to explore other features or enter exit to get out of the application
-
----
-
-## Other information
-
----
-
-## Standard create-react-app Scripts
-
----
-
-In the project directory, you can run:
-
-### `yarn start`
-
-Runs the app in the development mode.<br />
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
-
-The page will reload if you make edits.<br />
-You will also see any lint errors in the console.
-
-### `yarn test`
-
-Launches the test runner in the interactive watch mode.<br />
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `yarn build`
-
-Builds the app for production to the `build` folder.<br />
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.<br />
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `yarn eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: <https://facebook.github.io/create-react-app/docs/code-splitting>
-
-### Analyzing the Bundle Size
-
-This section has moved here: <https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size>
-
-### Making a Progressive Web App
-
-This section has moved here: <https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app>
-
-### Advanced Configuration
-
-This section has moved here: <https://facebook.github.io/create-react-app/docs/advanced-configuration>
-
-### Deployment
-
-This section has moved here: <https://facebook.github.io/create-react-app/docs/deployment>
-
-### `yarn build` fails to minify
-
-This section has moved here: <https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify>
