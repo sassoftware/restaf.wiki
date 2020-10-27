@@ -24,7 +24,7 @@ You can replace and/or add other react component libraries.
 
 ---
 
-## Create the applicationn using create-react-app
+## Creating the application using create-react-app
 
 ---
 
@@ -41,9 +41,11 @@ npx create-react-app myapp  --template @sassoftware/viya-app-quickstart
 
 ---
 
-## Configuration of SAS Viya
+## Configuration
 
 ---
+
+### `Configure Viya`
 
 The required configurations are explained at this [link](https://github.com/sassoftware/restaf/wiki/usefulTips).
 
@@ -54,11 +56,7 @@ The default clientId information is:
 - secret: secret
 - redirect_uri: <http://localhost:5000/viyaapp>
 
----
-
-## Configuration of the application
-
----
+### `Configure Application`
 
 Edit the .env file and set the following values:
 
@@ -66,21 +64,21 @@ VIYA_SERVER=your viya server url: ex: <http://acme.viya.com>
 
 ---
 
-## Build the application
+## Build and Run the application
 
 ---
+
+### `Build Application`
+
+Issue this command.
 
 ```sh
 yarn buildapp
 ```
 
-> The buildapp script does some necessary housekeeping before running the standard start script of create-react-app. So use buildapp to build the application
+> The buildapp script does essential housekeeping before running the standard start script of create-react-app. So use buildapp to build the application
 
----
-
-## Run the application
-
----
+### `Run the application`
 
 Issue this command
 
@@ -90,13 +88,9 @@ yarn app
 
 At this point you should visit <http://localhost:5000/viyaapp>.
 
----
+### `Default Applications`
 
-## Default Applications
-
----
-
-These are default applications that you can access from the hamburger menu in the banner.
+These are the default applications that you can access from the hamburger menu in the banner.
 
 1. Run a casl program in Cas
 
@@ -106,11 +100,27 @@ These are default applications that you can access from the hamburger menu in th
 
 These are good examples for learning how to use restaf to make REST API calls to SAS Viya. Feel free to remove or update all the default components.
 
-> You are also free to replace the Header.js and Home.js to suit your needs. Both of these components receive the appMenu as a prop - this allows you to display the menu as you see fit.
+### `Running in development mode`
+
+To run the application in development mode with HMR enabled enter the following command:
+
+```sh
+yarn dev
+```
+
+### `Running in docker`
+
+To run the application in docker do the following:
+
+1. Run this command to build the app: yarn buildapp
+
+2. Edit docker-compose.yml file and set the VIYA_SERVER env variable.
+
+3. Run this command : yarn compose
 
 ---
 
-## Adding your own applications
+## Adding and debugging your own applications
 
 ---
 
@@ -118,11 +128,7 @@ It is a simple process to get your application appearing in the application menu
 
 ![Quick start](https://github.com/sassoftware/restaf/blob/2.0.0/images/viya-app.png)
 
----
-
-### Step 1
-
----
+### `Step 1`
 
  Edit appMenus.js and add your application as a menu item. Your application will be displayed in the order it appears in the menu. The format of a menu item is:  
 
@@ -162,9 +168,9 @@ There are two sets of props your application will receive when selected from the
 
 The content of appOptions is:
 
-```json
+```atom
 {
-    appEnv:  < the object returned from appenv.js in the root directory. Used for passing application configuration information>
+    appEnv     :  <the object returned from appenv.js in the root directory. Used for passing application configuration information>
     logonPayoad: < This has information related to logging on to Viya - used for implicit flow authentication >
 }
 
@@ -216,11 +222,7 @@ let appProps = {
 };
 ```
 
----
-
-### Step 2
-
----
+### `Step 2`
 
 Develop your main app component in the viewers directory. You can use any react library. By default this project installs @material-ui.
 
@@ -240,37 +242,21 @@ function MyDemo(props) {
 default export MyApp;
 ```
 
-`Notes
+### `Notes`
 
 1. Everytime you change appMenus.js or add a new viewer you must restart the app with the commands below. But normal editing of existing application will do a hot replacement of the app.
 
 2. Recommendation: Clone one of the default examples and modify the code to suit your needs.
 
-3. During development you should use the following command to have Hot Module Replacement enabled
+3. Default styles for material-ui are specified in defaultStyles.json
 
-> yarn dev
+### `Further Customization`
 
-4.To create production build issue the command
+You are also free to replace the Header.js and Home.js to suit your needs. Both of these components receive the appMenu as a prop - this allows you to display the menu as you see fit.
 
-> yarn buildapp
+### `Project Organization`
 
-5.You can also run the application in docker(but first run yarn buildapp)
-
-Run this command to create an image
-
-> yarn dkrbuild
-
-Run this command to run the application
-
-> yarn dkrrun
-
----
-
-## Project Organization
-
----
-
-The src directory has 3 key sbu directories
+The src directory has 3 key sub-directories
 
 1. viewers -- this directory has the main entry of the applications selectable in the menu
 
@@ -278,17 +264,7 @@ The src directory has 3 key sbu directories
 
 3. lib      -- this directory is for code that is not UI related: Example: code to access Viya, data manipulations etc...
 
-yarn dev and yarn buildapp will scan the viewers and helpers directory and create the indexx.js in each of these directories.
-For every entry in viewers directory the application will create a route that can be referenced in the appMenu.js
-
----
-
-## Styles
-
----
-
-Edit defaultStyles.json to set the styles to use with material-ui.
-
+> yarn dev and yarn buildapp will scan the viewers and helpers directory and create the index.js in each of these directories. For every entry in viewers directory the application will create a route that can be referenced in the appMenu.js
 
 ---
 
@@ -296,11 +272,33 @@ Edit defaultStyles.json to set the styles to use with material-ui.
 
 ---
 
-Please see the .env file for notes on setting up tls.
+You can enable TLS using one of the methods describe below. All these configurations are done in .env file (or docker-compose.yml file for docker)
 
+```env
+###################################################
+# tls support
+##################################################
+
+## If Viya has unsigned certificates
+# NODE_TLS_REJECT_UNAUTHORIZED=0
+
+# Option 1: Generate a self-signed certificate for the session
+# TLS_CREATE=C:mcountry,ST:mystate,L:Cary,O:Myorg,OU:Mydept,CN:localhost
+
+
+# Option 2: signed key and certificates
+# TLS_KEY=../certs/self/key.pem
+# TLS_CERT=../certs/self/certificate.pem
+
+# Option 3: If you pfx form of certificate use this
+# TLS_PFX=../certs/sascert/sascert2.pfx
+# TLS_PW=rafdemo
+
+# Optional ( can also be set in env)
+# TLS_BUNDLE=../certs/self/ca-bundle.pem
+
+```
 
 ## **Conclusion**
 
-That is all there is to adding new application - no wiring of routes, servers, code for authentication etc...
-Use your extra free time doing other interesting stuff.
-
+The template is a  standard use of the template capabilities of create-react-app. Feel free to clone the template and modify it to suit your needs.
