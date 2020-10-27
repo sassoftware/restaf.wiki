@@ -1,26 +1,9 @@
 # Quick Start tool for Building SAS Viya Applications
 
----
-
-## Key Feature
-
----
-
-This Quick Start tool allows you to build new SAS Viya applications with minimal setup. Once you have setup your local development enviroment you can add new applications as shown in the diagram below:
+The viya-app-quickstart template for [create-react-app](https://create-react-app.dev/)  is designed for rapid development of SAS Viya applications. Once the local development enviroment has been setup, you can add new applications as shown in the diagram below:
 
 ![Quick start](https://github.com/sassoftware/restaf/blob/2.0.0/images/quickstart.png)
 
-Please see the details below.
-
-The following key libraries are installed by default:
-
-1. [restaf and restaflib to make REST API calls to Viya](https://github.com/sassoftware/restaf)
-
-2. [restaf-server for the application server](https://github.com/sassoftware/restaf-server)
-
-3. [Material-ui for react components](https://material-ui.com)
-
-You can replace and/or add other react component libraries.
 
 ---
 
@@ -41,7 +24,7 @@ npx create-react-app myapp  --template @sassoftware/viya-app-quickstart
 
 ---
 
-## Configuration
+## **Configuration**
 
 ---
 
@@ -64,7 +47,7 @@ VIYA_SERVER=your viya server url: ex: <http://acme.viya.com>
 
 ---
 
-## Build and Run the application
+## **Build and Run the application**
 
 ---
 
@@ -120,7 +103,7 @@ To run the application in docker do the following:
 
 ---
 
-## Adding and debugging your own applications
+## **Adding and debugging your own applications**
 
 ---
 
@@ -266,11 +249,7 @@ The src directory has 3 key sub-directories
 
 > yarn dev and yarn buildapp will scan the viewers and helpers directory and create the index.js in each of these directories. For every entry in viewers directory the application will create a route that can be referenced in the appMenu.js
 
----
-
-### TLS
-
----
+### `TLS`
 
 You can enable TLS using one of the methods describe below. All these configurations are done in .env file (or docker-compose.yml file for docker)
 
@@ -298,6 +277,20 @@ You can enable TLS using one of the methods describe below. All these configurat
 # TLS_BUNDLE=../certs/self/ca-bundle.pem
 
 ```
+
+---
+
+## **Key libraries**
+
+---
+
+The following key libraries are installed by default:
+
+1. [restaf and restaflib to make REST API calls to Viya](https://github.com/sassoftware/restaf)
+
+2. [restaf-server for the application server](https://github.com/sassoftware/restaf-server)
+
+3. [Material-ui for react components](https://material-ui.com)
 
 ## **Conclusion**
 
