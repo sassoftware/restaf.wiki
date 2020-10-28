@@ -1,9 +1,18 @@
-# Quick Start tool for Building SAS Viya Applications
+# QuickStart template for Building SAS Viya Applications
 
-The viya-app-quickstart template for [create-react-app](https://create-react-app.dev/)  is designed for rapid development of SAS Viya applications. Once the local development enviroment has been setup, you can add new applications as shown in the diagram below:
+A previous article titled Lazy-Programmer-s-Guide-to-SAS-Viya-Application-Development-Part II: create-react-restaf-viya-app. discussed developing web applications for SAS Viya. Just like a good wine our ability to be efficient lazy programmer gets better with age. This article discusses a new and improved way to create and develop really cool applications with minimal steps.
 
-![Quick start](https://github.com/sassoftware/restaf/blob/2.0.0/images/quickstart.png)
+One of the common patterns in SAS Viya Web Applications is shown in the 3 images below.
 
+1. The application starts with a landing page and a banner after authentication.
+2. The user selects an application to run from the menu in the banner.
+3. The user is routed to the selected menu
+
+![Common Application Pattern](orslides.png)
+
+The viya-app-quickstart template for [create-react-app](https://create-react-app.dev/) is designed to simplify the building of such applications. The template provides the wiring needed for such applications.nOnce the local development enviroment has been setup, you can add new applications as shown in the diagram below:
+
+![Quick start](quickstart.png)
 
 ---
 
