@@ -1,18 +1,34 @@
 # QuickStart template for Building SAS Viya Applications
 
-A previous article titled Lazy-Programmer-s-Guide-to-SAS-Viya-Application-Development-Part II: create-react-restaf-viya-app. discussed developing web applications for SAS Viya. Just like a good wine our ability to be efficient lazy programmer gets better with age. This article discusses a new and improved way to create and develop really cool applications with minimal steps.
-
 One of the common patterns in SAS Viya Web Applications is shown in the 3 images below.
 
-1. The application starts with a landing page and a banner after authentication.
-2. The user selects an application to run from the menu in the banner.
+1. After authentication the application starts with a landing page and a banner
+2. The user selects an application from the menu in the banner.
 3. The user is routed to the selected menu
 
 ![Common Application Pattern](orslides.png)
 
-The viya-app-quickstart template for [create-react-app](https://create-react-app.dev/) is designed to simplify the building of such applications. The template provides the wiring needed for such applications.nOnce the local development enviroment has been setup, you can add new applications as shown in the diagram below:
+---
+
+The viya-app-quickstart template for [create-react-app](https://create-react-app.dev/) is designed to simplify the building such applications. Once the local development environment has been setup, you can add new applications as shown in the diagram below:
 
 ![Quick start](quickstart.png)
+
+---
+
+## **Key features of  viya-app-quickstart template**
+
+---
+
+1. Sets up an appserver using restaf-server
+    - Supports TLS
+2. Manages the authentication to SAS Viya
+3. Simplifies making REST API calls to SAS Viya using restaf
+4. Supports keeping sessions alive for longer periods
+5. Wired for routing using react-router
+6. Allows developers to use any react component library
+7. Configured to run in docker 
+8. **Developer can add new applications in 4 steps.**
 
 ---
 
@@ -301,6 +317,13 @@ The following key libraries are installed by default:
 
 3. [Material-ui for react components](https://material-ui.com)
 
-## **Conclusion**
+## **Confessions and Conclusion**
 
-The template is a  standard use of the template capabilities of create-react-app. Feel free to clone the template and modify it to suit your needs.
+A previous article titled [Lazy-Programmer-s-Guide-to-SAS-Viya-Application-Development-Part II: create-react-restaf-viya-app](
+https://communities.sas.com/t5/SAS-Communities-Library/Lazy-Programmer-s-Guide-to-SAS-Viya-Application-Development-Part/ta-p/671943). discussed developing web applications for SAS Viya using the [create-react-restaf-viya-app](https://github.com/sassoftware/restaf/tree/2.0.0/packages/createApp).
+
+In retropect that cli was not the best way to solve the problem of jump starting SAS Viya Applications. create-react-app supports an elegant solution using templates.
+
+The viya-app-quickstart template is a  standard use of the template capabilities of create-react-app making it easier to adopt and use.
+
+Please feel free to clone the repository <https://github.com/sassoftware/restaf/tree/2.0.0/packages/cra-template-viya-app-quickstart> and modify it to suit your own needs.
