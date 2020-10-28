@@ -10,7 +10,7 @@ One of the common patterns in SAS Viya Web Applications is shown in the 3 images
 
 ---
 
-The viya-app-quickstart template for [create-react-app](https://create-react-app.dev/) is designed to simplify the building such applications. Once the local development environment has been setup, you can add new applications as shown in the diagram below:
+The viya-app-quickstart template for [create-react-app](https://create-react-app.dev/) is designed to simplify the development of such applications. Once the local development environment has been setup, you can add new applications as shown in the diagram below:
 
 ![Quick start](quickstart.png)
 
@@ -22,12 +22,12 @@ The viya-app-quickstart template for [create-react-app](https://create-react-app
 
 1. Sets up an appserver using restaf-server
     - Supports TLS
-2. Manages the authentication to SAS Viya
-3. Simplifies making REST API calls to SAS Viya using restaf
-4. Supports keeping sessions alive for longer periods
+2. Manages the authentication with SAS Viya
+3. Configured to run in docker
+4. Simplifies making REST API calls to SAS Viya using restaf
 5. Wired for routing using react-router
-6. Allows developers to use any react component library
-7. Configured to run in docker 
+6. Supports keeping sessions alive for longer periods
+7. Allows developers to use any react component library
 8. **Developer can add new applications in 4 steps.**
 
 ---
