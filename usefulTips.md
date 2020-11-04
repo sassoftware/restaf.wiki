@@ -40,6 +40,8 @@ SAS Viya sessions will timeout after a set period of inactivity. In some situati
 
 > Timeout is set in seconds. Set individual services and not the global - not really sure why.
 
+Note that for Viya 3.4 the property to set is session.timeout but for 3.5 it is servlet.session.timeout
+
 ### Cas Session timeouts
 
 If you use a single CAS session for long periods(as in a web application) you should increase the timeout for cas sessions also.
@@ -47,39 +49,45 @@ To do this use setsesopts casl statement or the action to set the timeout value.
 
 ### The app server timeout
 
-It might also be necessary to keep your applications token alive. To achieve this your application must access the /SASLogon/ route during the session from your app server.
+This section only applies when using authorization_code flow for authentication
 
-As an example Below  restaf-server's keepAlive route looks as follows:
+There are two parts to keeping the session active for long periods.
 
-```js
-async function keepAlive (req,h) {
-   let SASLogon = `${process.env.VIYA_SERVER}/SASLogon/`;
-   return h.response().redirect(SASLogon).code(302);
+1. Keep your session active
+
+You need to refresh the token used for the session. restaf-server. 
+
+1. Keep your app server session alive by acquiring tokens at some regular interval
+
+2. Keep the services added thru store,.addServices active.
+
+
+Extend the object passed to store.logon with these:
+
+```code
+{
+     timers   : [n,m].
+     keepAlive: <your appserver keepalive route - if you do not have one set this to null>
 }
-export default keepAlive;
+
+n = every n seconds restaf will make a call to the services added to the session via addServices. This keeps that service alive and alos keeps the csrf tokens current.
+m = the session will timoeout after m secods
 
 ```
 
-In your application you need to exercise a route that looks something like the example above. Below is a restaf + react-based example where this route is exercised on every mouse click:
+### Note to restaf-server users:
 
-```js
-<...snip>
-const handleUserClicks = () => {;
-     let payload = {
-          url: `${window.location.protocol}//${window.location.host}/${appOptions.logonPayload.appName}/keepAlive`,
-          method: 'GET',
-     };
-     store.request(payload);
-     };
+Set the following in the env file
 
-<snip...>
-return <div onClickCapture={handleUserClicks}>
-         {...childern}
-         </div>;
+KEEPALIVE=YES
+TIMERS=n,m
 
-```
+n and m are described above:
 
-See this link for more useful information <https://reactjs.org/blog/2020/08/10/react-v17-rc.html>
+Here is an example (check every 5 mins and timeout in 4 hours and 1 minute)
+
+TIMERS=300,14460
+
 
 ## Increasing the TTL for authentication tokens
 
