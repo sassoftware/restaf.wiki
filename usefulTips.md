@@ -10,7 +10,8 @@ You can set these thru SASEnvironment Manager. All of these can be found togethe
 
    1. **CORS**
         - **allowCredentials** Set this to true
-        - **Allowed Origins** - set this to meet your needs.A * will leave this wide open to all clients. Talk to your site administrator.
+        - **Allowed Origins** - set this to meet your needs.A * will leave this wide open to all clients and will not work when using withCredentials(common case in Viya applications).  In development servers setting this to https://localhost:some-port-no will work. Talk to your site administrator. 
+
 
    2. **cookies**
         - **sameSite** Critical for browsers like Chrome. For VA-SDK you need to set this to **None**
