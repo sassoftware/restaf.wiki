@@ -42,7 +42,7 @@ let restaf = require('@sassoftware/restaf');
 1: _nodejs_
 
 ```js
-let restaflib = require('@sasoftware/restaflib');
+let restaflib = require('@sassoftware/restaflib');
 ```
 
 2: _browser_
